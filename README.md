@@ -1,7 +1,7 @@
 # 🎨 AI Studio Colab (`ai-studio-colab`)
 
 > **零基础、零 WSL2、零 Docker、零付费域名与常驻 VPS 的个人云端多模型 AI 创作平台**  
-> ComfyUI 原生零第三方节点架构 × Google Colab 按需 GPU 算力 × Google Drive 持久化资产仓库 × **Studio v4.6 三步出大片工作台**
+> ComfyUI 原生零第三方节点架构 × Google Colab 按需 GPU 算力 × Google Drive 持久化资产仓库 × **手机 AI 助理（ChatGPT Dot / Muse）一句话远控** × **Studio v4.6 三步出大片工作台**
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -22,6 +22,7 @@
 - **🪶 极简零侵入架构**：只需 `uv + Python 3.12 + 系统自带 OpenSSH`。不装 WSL2、不装 Docker、不买域名、不租常驻服务器。
 - **🚀 8 线程机房直下 + Google Drive 持久化去重**：权重直接在 Colab 机房高速拉取、SHA-256 校验后自动归档至你的 Google Drive，共享 VAE 自动去重，后续开机秒连免重传。
 - **📱 免账号 192 位强口令手机直连**：开启 `--mobile` 自动在 Colab 内启动免注册临时 HTTPS 隧道，并前置全站 192 位会话口令门禁（无口令返回 `401`、`HttpOnly; Secure` Cookie 自动洗掉 URL Token、停机隧道永久作废），与 iOS 代理工具零冲突；也可选 Tailscale 私有网模式（`--mobile-mode tailscale`）。
+- **🤖 手机 AI 助理一句话操控（ChatGPT Dot / Muse 等云电脑 Agent）**：电脑完全关机、无需常驻 VPS！将纯 Python 控面部署到自带云电脑的手机 AI 助理后，躺在床上发一句“帮我开个 T4 二次元画室”，助理自动查余额、清孤儿、拉起 Colab GPU 并吐出 192 位强口令手机直达链接；画完说一句“停机”即刻释放显卡并回报燃速归零 `0.00/hr`。
 - **🛡️ 防烧钱双保险护栏**：本地预算门禁（单日/单月 CU 上限、余额底线、`[?]` 孤儿实例自动清理防 HTTP 412）+ Colab VM 内部独立 Watchdog（默认空闲 15 分钟 / 单次 2 小时自动归档并释放 GPU 归零燃速）。
 - **🔒 一键隐私模式**：关闭自动归档时做到**零上传 Drive + 下载自动剥离 PNG 提示词元数据 + 一键清空云端临时文件**。
 
@@ -55,6 +56,44 @@
 | **MiniMax H3 Video** *(实验/高阶卡)* | 33B 单流音视频同步生成 + 32kHz 立体声（T2V / I2V / FL2V / Ref2V） | `A100` / `G4` / `L4` | 视频生成（需错峰高显存卡） |
 
 > 详细选型依据、权重哈希与许可证审计见 [MODEL_SELECTION_REPORT.md](MODEL_SELECTION_REPORT.md)。
+
+---
+
+## 🤖 核心亮点：用手机 AI 助理（ChatGPT Dot / Muse）一句话操控画室
+
+不想为了手机随时生图而让家用电脑 24 小时开机，也不想花钱租常驻 VPS 维护服务器？  
+本项目采用 **「控制面极简纯 Python + 算力按需在 Colab + 资产全落 Google Drive」** 的无状态设计，天然适配 **ChatGPT Dot、Muse** 等自带独立 Linux 云电脑的个人 AI 助理：
+
+```mermaid
+sequenceDiagram
+    actor User as 📱 手机上的你（PC 已关机）
+    participant Agent as 🤖 手机 AI 助理（ChatGPT Dot / Muse 云电脑）
+    participant Colab as ⚡ Google Colab GPU（按需拉起）
+    participant Drive as ☁️ Google Drive 持久化仓库
+
+    User->>Agent: 「查下余额，帮我开个 T4 画二次元」
+    Agent->>Colab: ai-studio status --json & clean-orphans --json
+    Agent->>Colab: ai-studio start --profile illustrious-xl --gpu T4 --no-tunnel --mobile --json
+    Colab->>Drive: 校验/拉取已归档权重、LoRA 与个人配方（免重复上传）
+    Colab-->>Agent: 返回 JSON { mobile_entry_url（含 192 位强口令）}
+    Agent-->>User: 发回一键直达 HTTPS 链接
+    User->>Colab: 手机 Safari 直接打开 Studio v4.6 出图（与 iOS 代理零冲突）
+    Colab->>Drive: 自动归档成片与自定义 LoRA 封面（隐私模式则零上传）
+    User->>Agent: 「画完了，停机」
+    Agent->>Colab: ai-studio stop --json
+    Colab-->>Agent: burn_rate_zero_confirmed: true, cu_after
+    Agent-->>User: 「已释放 GPU，燃速归零 0.00/hr，剩余 XX CU」
+```
+
+### 为什么这套「手机 AI 助理 + 云电脑控面」极其好用？
+1. **真正零常驻成本**：电脑关机、不买 VPS、不买域名；AI 助理自带的云电脑仅作极轻量控制面，GPU 仅在你实际画图的那十几分钟开机计费。
+2. **全系原生 `--json` 机器可读契约**：`status`、`clean-orphans`、`start`、`stop` 全部输出结构化 JSON（含 `cu_balance`、`mobile_entry_url`、`burn_rate_zero_confirmed`、`cu_spent_measured`），AI 助理不会解析错乱，也支持自动检测并清理 `[?]` 孤儿实例防 `HTTP 412`。
+3. **无头 Linux 持久化授权**：通过 `scripts/dot_setup.sh` 自动配置 `keyrings.alt` 文件密钥环，Colab 只需在手机点一次浏览器授权码、Drive 只需放入 `secrets/gdrive_main_oauth.json`（`chmod 600`），以后永久记住登录态。
+4. **职责边界清晰、绝不越权**：
+   - **不强制经 LLM 润色或审查提示词**：日常由你在网页 `/studio/` 自由输入；只有当你主动丢一段中文脑洞让助理当“提示词导演”时，助理才按 [docs/PROMPT_DIRECTOR_FOR_ASSISTANTS.md](docs/PROMPT_DIRECTOR_FOR_ASSISTANTS.md) 输出带 `Positive:` / `Negative:` 的标准块，让你一键粘贴装填。
+   - **严格防烧钱红线**：默认锁定 `T4 / T4 High-RAM / L4`，禁止助理未经确认擅自升档 `A100 / G4 / H100`；即使忘了喊停机，Colab VM 内部 15 分钟空闲 Watchdog 也会自动归档并自毁停机。
+
+> 完整的一键入驻脚本与可以直接贴给 ChatGPT Dot / Muse 的指令模板，见 [ASSISTANT_README.md](ASSISTANT_README.md) 与 [docs/CLOUD_ASSISTANT_GUIDE.md](docs/CLOUD_ASSISTANT_GUIDE.md)。
 
 ---
 

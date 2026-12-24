@@ -1,6 +1,6 @@
-# 云电脑与个人 AI 助理远程接入指南
+# 手机 AI 助理（ChatGPT Dot / Muse 等云电脑）远程接入指南
 
-> **定位**：当本地电脑关机时，由你在云端 Linux 环境中的个人 AI 助理直接调用与 Windows 端完全同源的纯 Python CLI `ai-studio`（全系支持 `--json` 输出），按需完成**查余额、清孤儿、唤起 Studio v4.6、返回 192 位强口令 HTTPS 手机直达链接、自动归档 Google Drive 并确认释放 GPU 燃速归零**。
+> **定位**：当本地电脑关机时，由你在云端 Linux 环境中的手机个人 AI 助理（如 **ChatGPT Dot**、**Muse** 等）直接调用与 Windows 端完全同源的纯 Python CLI `ai-studio`（全系支持 `--json` 输出），按需完成**查余额、清孤儿、唤起 Studio v4.6、返回 192 位强口令 HTTPS 手机直达链接、自动归档 Google Drive 并确认释放 GPU 燃速归零**。
 
 ---
 

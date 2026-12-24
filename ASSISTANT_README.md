@@ -1,7 +1,7 @@
-# AI Studio — 个人 AI 助理 / 云电脑一键入驻与调度说明书
+# AI Studio — 手机个人 AI 助理（ChatGPT Dot / Muse 等）一键入驻与调度说明书
 
-> **适用对象**：支持在 Linux 云电脑（如 OpenClaw / ChatGPT / Claude / 个人 Agent 容器）中执行 shell 命令的个人 AI 助理。  
-> 按下面 3 步完成一次部署后，即可在手机聊天中用自然语言随时启停云端 AI 画室（无需本地电脑开机、无需常驻 VPS）。
+> **适用对象**：支持在 Linux 云电脑中执行 shell 命令的手机个人 AI 助理（如 **ChatGPT Dot**、**Muse**、OpenClaw 或其他个人云端 Agent）。  
+> 按下面 3 步完成一次部署后，即可在手机聊天中用自然语言随时启停云端 AI 画室（电脑完全关机、无需常驻 VPS）。
 
 ---
 
