@@ -150,8 +150,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "status":
         res = get_studio_status()
+        if not res.get("sessions_query_ok", True):
+            run_state_label = "状态未知（Colab 会话查询失败，请勿误判燃速归零）"
+        elif res["active"]:
+            run_state_label = "运行中"
+        else:
+            run_state_label = "已停机（燃速 0.00/hr）"
         lines = [
-            f"[AI Studio] 运行状态: {'运行中' if res['active'] else '已停机（燃速 0.00/hr）'}",
+            f"[AI Studio] 运行状态: {run_state_label}",
             f"  剩余算力: {res.get('cu_balance')} CU | 今日记录: {res.get('cu_today_logged')} CU | 本月记录: {res.get('cu_month_logged')} CU",
             f"  活跃实例数: {len(res.get('live_sessions') or [])} | 未登记孤儿 [?]: {len(res.get('orphans') or [])}",
         ]

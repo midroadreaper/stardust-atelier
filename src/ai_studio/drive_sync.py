@@ -38,8 +38,7 @@ def resolve_drive_root_id(
     owned = [f for f in matches if f.get("ownedByMe")]
     if owned:
         return str(owned[0]["id"])
-    if matches:
-        return str(matches[0]["id"])
+    # Never implicitly adopt a third-party shared folder with the same name; create an owned folder in My Drive.
     created = client.ensure_folder(folder_name, parent_id="root")
     return str(created["id"])
 

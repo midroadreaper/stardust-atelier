@@ -447,12 +447,11 @@ def run_main_account_small_file_probe(
 
     folders = client.find_folder(root_folder_name)
     owned_matches = [f for f in folders if f.get("ownedByMe")]
-    if not owned_matches:
-        raise DriveAPIError(
-            f"Folder '{root_folder_name}' owned by {main_email} was not found. "
-            f"Candidates seen: {len(folders)}"
-        )
-    root = owned_matches[0]
+    if owned_matches:
+        root = owned_matches[0]
+    else:
+        root = client.ensure_folder(root_folder_name, parent_id="root")
+        root = client.get_file_metadata(root["id"])
     verify_dir = client.ensure_folder("_verify", parent_id=root["id"])
 
     payload_obj = {

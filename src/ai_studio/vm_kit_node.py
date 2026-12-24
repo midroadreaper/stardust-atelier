@@ -2524,6 +2524,22 @@ def _persist_user_lora_card_sync(card_meta: dict) -> dict:
                 user_cards = [c for c in loaded["lora_cards"] if isinstance(c, dict)]
         except Exception:
             pass
+    elif _DRIVE_TOKEN and _DRIVE_PROMPT_PACKS_FOLDER_ID:
+        # Merge existing remote user_lora_cards.json before writing so a fresh/missed-sync VM never clobbers prior cards
+        try:
+            q = urllib.parse.quote(f"name = 'user_lora_cards.json' and '{_DRIVE_PROMPT_PACKS_FOLDER_ID}' in parents and trashed = false", safe="")
+            hits = _drive_req_json("GET", f"https://www.googleapis.com/drive/v3/files?q={q}&fields=files(id)&pageSize=5").get("files") or []
+            if hits:
+                dl_req = urllib.request.Request(
+                    f"https://www.googleapis.com/drive/v3/files/{hits[0]['id']}?alt=media",
+                    headers={"Authorization": f"Bearer {_DRIVE_TOKEN}"},
+                )
+                with urllib.request.urlopen(dl_req, timeout=30) as resp:
+                    loaded = json.loads(resp.read().decode("utf-8"))
+                if isinstance(loaded, dict) and isinstance(loaded.get("lora_cards"), list):
+                    user_cards = [c for c in loaded["lora_cards"] if isinstance(c, dict)]
+        except Exception:
+            pass
     cid = str(card_meta.get("id") or "")
     cfile = str(card_meta.get("file") or "")
     updated = False
@@ -2552,7 +2568,9 @@ def _persist_user_lora_card_sync(card_meta: dict) -> dict:
             pass
 
     drive_sync = {"ok": False, "reason": "drive_prompt_packs_unavailable"}
-    if _DRIVE_TOKEN and _DRIVE_PROMPT_PACKS_FOLDER_ID:
+    if not _SETTINGS.get("auto_archive_drive", True):
+        drive_sync = {"ok": False, "reason": "privacy_mode_no_drive_write"}
+    elif _DRIVE_TOKEN and _DRIVE_PROMPT_PACKS_FOLDER_ID:
         try:
             meta = _drive_upsert_small_file(_DRIVE_PROMPT_PACKS_FOLDER_ID, "user_lora_cards.json", pack_bytes, "application/json")
             drive_sync = {"ok": bool(meta.get("id")), "file_id": meta.get("id", "")}
@@ -2624,7 +2642,9 @@ def _install_lora_sync(url: str, filename: str, expected_sha256: str = "", arch_
     dl_s = round(time.time() - t0, 2)
 
     drive_res = {"ok": False, "reason": "drive_lora_folder_unavailable"}
-    if _DRIVE_TOKEN and _DRIVE_LORA_FOLDER_ID and target_arch == _LORA_ARCH_DIR:
+    if not _SETTINGS.get("auto_archive_drive", True):
+        drive_res = {"ok": False, "reason": "privacy_mode_no_drive_write"}
+    elif _DRIVE_TOKEN and _DRIVE_LORA_FOLDER_ID and target_arch == _LORA_ARCH_DIR:
         try:
             raw = dst.read_bytes()
             meta = _drive_upload_resumable(_DRIVE_LORA_FOLDER_ID, safe_name, raw, "application/octet-stream")
@@ -2674,7 +2694,9 @@ def _set_lora_preview_sync(lora_id: str, filename: str, subfolder: str = "", img
 
     preview_path = f"/ai_studio/previews/{out_name}"
     drive_sync = {"ok": False, "reason": "drive_prompt_packs_unavailable"}
-    if _DRIVE_TOKEN and _DRIVE_PROMPT_PACKS_FOLDER_ID:
+    if not _SETTINGS.get("auto_archive_drive", True):
+        drive_sync = {"ok": False, "reason": "privacy_mode_no_drive_write"}
+    elif _DRIVE_TOKEN and _DRIVE_PROMPT_PACKS_FOLDER_ID:
         try:
             meta = _drive_upsert_small_file(_DRIVE_PROMPT_PACKS_FOLDER_ID, out_name, img_bytes, _guess_media_mime(dst))
             drive_sync = {"ok": bool(meta.get("id")), "file_id": meta.get("id", "")}

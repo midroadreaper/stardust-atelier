@@ -25,10 +25,11 @@ bash scripts/dot_setup.sh
    ```bash
    PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring ~/AI-Studio/.venv/bin/colab usage
    ```
-2. **Google Drive 归档授权**：
-   将用户本机通过 `ai-studio drive-auth` 生成的 `gdrive_main_oauth.json` 放置于：
+2. **Google Drive 归档授权（可选）**：
+   将用户本机通过 `ai-studio drive-auth --client secrets/gdrive_client.json` 生成的 `gdrive_main_oauth.json` 放置于：
    `~/AI-Studio/secrets/gdrive_main_oauth.json`（并执行 `chmod 600`）。
-   - 系统会自动在已授权账号的 Google Drive 根目录查找或创建 `AI-Studio/` 文件夹（也支持通过环境变量 `AI_STUDIO_DRIVE_ROOT_ID` 显式指定）。
+   - 若暂不配置该文件，系统会自动降级为纯 Colab 零配置试玩模式（权重走 HF 直下，不上传云盘）。
+   - 配置后，系统会自动在已授权账号的 Google Drive 根目录查找或新建自有 `AI-Studio/` 文件夹（也支持通过环境变量 `AI_STUDIO_DRIVE_ROOT_ID` 显式指定）。
 3. **验证就绪（零算力消耗）**：
    ```bash
    ~/AI-Studio/.venv/bin/ai-studio status --json

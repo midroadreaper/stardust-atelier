@@ -12,9 +12,11 @@ cd ~/AI-Studio
 bash scripts/dot_setup.sh
 ```
 
-随后由用户本人完成两项一次性授权：
-1. **Colab 授权**：运行 `PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring ~/AI-Studio/.venv/bin/colab usage`，按终端提示完成浏览器授权码登录。
-2. **Google Drive 归档授权**：运行 `~/AI-Studio/.venv/bin/ai-studio drive-auth --client <你的 Desktop OAuth client.json> --no-browser`（或安全拷贝本机签好的 `secrets/gdrive_main_oauth.json` 并 `chmod 600`）。
+随后完成两项一次性授权：
+1. **Colab 授权（在云电脑终端运行）**：运行 `PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring ~/AI-Studio/.venv/bin/colab usage`，把终端输出的 Google 官方链接复制到手机浏览器点同意，再把授权码贴回终端即可持久化保存。
+2. **Google Drive 归档授权（可选，解锁持久化归档与跨会话 LoRA 记忆）**：
+   - ⚠️ **注意**：`ai-studio drive-auth` 使用本地 `127.0.0.1` 浏览器回调，请**先在你的本地电脑（Windows/macOS）**运行一次 `ai-studio drive-auth --client secrets/gdrive_client.json` 生成 `secrets/gdrive_main_oauth.json`，再把该文件安全传到云电脑的 `~/AI-Studio/secrets/gdrive_main_oauth.json` 并执行 `chmod 600`！
+   - 若暂不配置 Drive，系统也会自动降级为「纯 Colab 零配置试玩模式」（权重从 HF 机房直下，画完直接浏览器下载，停机后不上传云盘）。
 
 ---
 

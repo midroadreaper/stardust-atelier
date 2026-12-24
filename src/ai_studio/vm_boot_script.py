@@ -783,12 +783,22 @@ def main():
         )
     )
 
-    # Restore custom user LoRA preview covers persisted in AI-Studio/prompt_packs/
+    # Restore custom user LoRA cards JSON (exact query, unaffected by 100-item folder pagination) and preview covers
     if access_token and plan.get("drive_prompt_packs_folder_id"):
         try:
             prev_dir = os.path.join(kit_dir, "web", "previews")
             os.makedirs(prev_dir, exist_ok=True)
-            for item in drive_list_folder(access_token, plan["drive_prompt_packs_folder_id"]):
+            pp_id = plan["drive_prompt_packs_folder_id"]
+            cards_q = urllib.parse.quote(f"name = 'user_lora_cards.json' and '{pp_id}' in parents and trashed = false", safe="")
+            cards_req = urllib.request.Request(
+                f"https://www.googleapis.com/drive/v3/files?q={cards_q}&fields=files(id,name)&pageSize=5",
+                headers={"Authorization": f"Bearer {access_token}"},
+            )
+            with urllib.request.urlopen(cards_req, timeout=30) as resp:
+                cards_hits = json.loads(resp.read().decode("utf-8")).get("files") or []
+            if cards_hits:
+                drive_download_file(access_token, cards_hits[0]["id"], os.path.join(kit_dir, "web", "user_lora_cards.json"))
+            for item in drive_list_folder(access_token, pp_id):
                 pname = item.get("name") or ""
                 if not pname.startswith("custom_lora_") or not pname.lower().endswith((".png", ".webp", ".jpg", ".jpeg")):
                     continue

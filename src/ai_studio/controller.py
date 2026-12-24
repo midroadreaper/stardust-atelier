@@ -1,7 +1,7 @@
 """Cross-platform AI Studio control plane: start / stop / status / orphan cleanup.
 
 Works identically on native Windows 11 (uv + Python 3.12 + OpenSSH) and Linux
-(e.g. ChatGPT Dot / Hajilong cloud computer), with zero WSL2, Docker, or Cloudflare.
+(e.g. ChatGPT Dot / Muse cloud computer), with zero WSL2, Docker, or paid domain.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import secrets
 import shutil
 import signal
 import subprocess
+import sys
 import tarfile
 import time
 import urllib.request
@@ -126,12 +127,18 @@ def run_colab_cmd(
     )
 
 
-def list_live_sessions(root: Path) -> list[dict[str, str]]:
-    """Query `colab sessions` and return parsed rows (including `[?]` orphans)."""
+def list_live_sessions_checked(root: Path) -> tuple[bool, list[dict[str, str]]]:
+    """Query `colab sessions` and return `(query_ok, parsed_rows)` so callers never mistake errors for 0 sessions."""
     p = run_colab_cmd(root, "sessions", timeout=45)
     if p.returncode != 0:
-        return []
-    return parse_sessions_text(p.stdout)
+        return False, []
+    return True, parse_sessions_text(p.stdout)
+
+
+def list_live_sessions(root: Path) -> list[dict[str, str]]:
+    """Query `colab sessions` and return parsed rows (including `[?]` orphans)."""
+    ok, rows = list_live_sessions_checked(root)
+    return rows if ok else []
 
 
 def find_orphan_endpoints(rows: list[dict[str, str]], keep_names: set[str] | None = None) -> list[dict[str, str]]:
@@ -377,18 +384,38 @@ def start_studio(
                 "orphan_cleanup": orphan_report,
             }
 
-    # 4. Prepare Drive layout, deduplicated model plan & merged bilingual catalog
+    # 4. Prepare Drive layout (graceful zero-Drive trial mode if OAuth token is not yet configured)
     token_path = default_secrets_dir() / "gdrive_main_oauth.json"
-    drive = DriveClient(token_path)
-    resolved_drive_root_id = resolve_drive_root_id(drive, drive_root_id)
-    owner_email = resolve_drive_owner_email(drive)
-    folders = ensure_drive_layout(drive, resolved_drive_root_id)
-    manifest = load_or_init_manifest(drive, folders["manifests"])
+    drive: DriveClient | None = None
+    drive_connected = False
+    owner_email = ""
+    folders: dict[str, str] = {}
+    manifest: dict[str, Any] = {"schema_version": 1, "updated_at": int(time.time()), "models": {}}
 
+    if token_path.is_file():
+        drive = DriveClient(token_path)
+        resolved_drive_root_id = resolve_drive_root_id(drive, drive_root_id)
+        owner_email = resolve_drive_owner_email(drive)
+        folders = ensure_drive_layout(drive, resolved_drive_root_id)
+        manifest = load_or_init_manifest(drive, folders["manifests"])
+        drive_connected = True
+    else:
+        print(
+            "[AI Studio] 未检测到 secrets/gdrive_main_oauth.json，将以「纯 Colab 零配置试玩模式」启动："
+            "模型权重将从 Hugging Face 机房直下，作品请直接从网页下载（配置 `ai-studio drive-auth --client secrets/gdrive_client.json` 后可解锁 Google Drive 永久归档与跨会话 LoRA 记忆）。",
+            file=sys.stderr,
+            flush=True,
+        )
+
+    effective_auto_archive = bool(auto_archive_drive and drive_connected)
     plan_models = []
     for m in profile["models"]:
-        sub_id = folders[m["drive_subdir"]]
-        existing = find_existing_drive_file(drive, sub_id, m["filename"], expected_sha256=m["sha256"])
+        sub_id = folders.get(m["drive_subdir"], "") if drive_connected else ""
+        existing = (
+            find_existing_drive_file(drive, sub_id, m["filename"], expected_sha256=m["sha256"])
+            if (drive and sub_id)
+            else None
+        )
         plan_models.append(
             {
                 **m,
@@ -398,7 +425,7 @@ def start_studio(
         )
 
     pack_dirs = [base / "data" / "prompt_packs"]
-    if "prompt_packs" in folders:
+    if drive and "prompt_packs" in folders:
         pack_dirs.extend(_sync_drive_prompt_packs(drive, folders["prompt_packs"], base / "data" / "state" / "drive_prompt_packs"))
     catalog_bundle = {
         "catalog": load_merged_catalog(pack_dirs),
@@ -427,7 +454,8 @@ def start_studio(
     local_wf_path = base / "workflows" / fam / f"{wf_id}.json"
     local_wf_path.parent.mkdir(parents=True, exist_ok=True)
     local_wf_path.write_text(json.dumps(app_wf, indent=2, ensure_ascii=False), encoding="utf-8")
-    upsert_json_file(drive, folders["workflows"], f"{wf_id}.json", app_wf)
+    if effective_auto_archive and drive and "workflows" in folders:
+        upsert_json_file(drive, folders["workflows"], f"{wf_id}.json", app_wf)
 
     lora_arch = profile.get("lora_arch_dir", "anima")
     plan = {
@@ -440,8 +468,8 @@ def start_studio(
         "models": plan_models,
         "workflows": [{"id": wf_id, "default": True, "graph": app_wf}],
         "prefer_hf_direct": True,
-        "persist_models_to_drive": True,
-        "auto_archive_drive": auto_archive_drive,
+        "persist_models_to_drive": effective_auto_archive,
+        "auto_archive_drive": effective_auto_archive,
         "mobile_mode": effective_mobile_mode,
         "mobile_tailscale": effective_mobile_mode == "tailscale",
         "ts_hostname": ts_hostname,
@@ -500,12 +528,15 @@ def start_studio(
                     tf.add(p, arcname=p.name)
             has_assets_tar = True
 
-    lease = drive.mint_short_lived_token(force_refresh=True)
-    lease_payload: dict[str, Any] = {"access_token": lease.access_token}
+    lease_payload: dict[str, Any] = {"access_token": ""}
+    if drive is not None:
+        lease = drive.mint_short_lived_token(force_refresh=True)
+        lease_payload["access_token"] = lease.access_token
     if effective_mobile_mode == "tailscale" and ts_authkey:
         lease_payload["ts_authkey"] = ts_authkey
     if effective_mobile_mode == "quick_tunnel" and mobile_access_token:
         lease_payload["mobile_access_token"] = mobile_access_token
+    lease_file.parent.mkdir(parents=True, exist_ok=True)
     lease_file.write_text(json.dumps(lease_payload), encoding="utf-8")
 
     created_new = False
@@ -601,7 +632,7 @@ def start_studio(
                     "verified_at": int(time.time()),
                 }
                 changed_manifest = True
-        if changed_manifest:
+        if changed_manifest and effective_auto_archive and drive is not None and "manifests" in folders:
             manifest["updated_at"] = int(time.time())
             upsert_json_file(drive, folders["manifests"], "models.manifest.json", manifest)
 
@@ -644,7 +675,8 @@ def start_studio(
             "max_session_min": int(policy.max_session_hours * 60),
             "idle_timeout_min": policy.idle_timeout_min,
             "cu_before": cu_before,
-            "auto_archive_drive": auto_archive_drive,
+            "drive_connected": drive_connected,
+            "auto_archive_drive": effective_auto_archive,
             "hardware": ready_data.get("hardware") or {},
             "timings": ready_data.get("timings") or {},
             "studio_url": f"http://127.0.0.1:{local_port}/studio/" if open_tunnel else "",
@@ -695,7 +727,7 @@ def get_studio_status(*, root: Path | None = None) -> dict[str, Any]:
     saved = load_active_session(base)
     u = run_colab_cmd(base, "usage", timeout=45)
     cu_balance = parse_ccu_balance(u.stdout + "\n" + u.stderr)
-    live_rows = list_live_sessions(base)
+    sessions_ok, live_rows = list_live_sessions_checked(base)
     orphans = find_orphan_endpoints(live_rows)
 
     local_reachable = False
@@ -711,10 +743,11 @@ def get_studio_status(*, root: Path | None = None) -> dict[str, Any]:
 
     return {
         "active": bool(live_rows),
+        "sessions_query_ok": sessions_ok,
         "cu_balance": cu_balance,
         "cu_today_logged": ledger.today(),
         "cu_month_logged": ledger.month(),
-        "estimated_burn_zero": len(live_rows) == 0,
+        "estimated_burn_zero": bool(sessions_ok and len(live_rows) == 0),
         "live_sessions": live_rows,
         "orphans": orphans,
         "saved_session": saved,
@@ -771,32 +804,35 @@ def stop_studio(
             orp = cleanup_orphan_runtimes(base)
             stopped.extend(x["endpoint"] for x in orp.get("released") or [])
 
-    # 4. Update per-account CU ledger & verify burn rate is 0.00/hr
+    # 4. Verify sessions are truly gone first, then record CU ledger once to avoid double-counting on retries
     u_after = run_colab_cmd(base, "usage", timeout=45)
     cu_after = parse_ccu_balance(u_after.stdout + "\n" + u_after.stderr)
+    sessions_ok, remaining_rows = list_live_sessions_checked(base)
+    burn_zero = bool(sessions_ok and len(remaining_rows) == 0)
     cu_spent = 0.0
     if saved and saved.get("cu_before") is not None and cu_after is not None:
         cu_spent = round(max(0.0, float(saved["cu_before"]) - cu_after), 4)
-        ledger = AccountLedger.load("main", _ledger_path(base, "main"))
-        ledger.balance = cu_after
-        if cu_spent > 0:
-            ledger.add(cu_spent)
-        ledger.save()
+        if burn_zero:
+            ledger = AccountLedger.load("main", _ledger_path(base, "main"))
+            ledger.balance = cu_after
+            if cu_spent > 0:
+                ledger.add(cu_spent)
+            ledger.save()
 
     state_file = _active_session_path(base)
-    if state_file.exists():
+    if burn_zero and state_file.exists():
         state_file.unlink()
 
-    remaining_rows = list_live_sessions(base)
     return {
-        "ok": len(remaining_rows) == 0,
+        "ok": burn_zero,
+        "sessions_query_ok": sessions_ok,
         "waited_archive_s": waited_archive_s,
         "tunnel_killed": tunnel_killed,
         "stopped": stopped,
         "remaining_sessions": remaining_rows,
         "cu_after": cu_after,
         "cu_spent_measured": cu_spent,
-        "burn_rate_zero_confirmed": len(remaining_rows) == 0,
+        "burn_rate_zero_confirmed": burn_zero,
     }
 
 
