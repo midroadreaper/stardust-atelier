@@ -1,6 +1,6 @@
 # Third-Party Notices & Attributions
 
-`ai-studio-colab` builds on or incorporates ideas and MIT/Apache-2.0 licensed open-source resources from the community. We gratefully acknowledge the following projects:
+`Stardust Atelier` (`stardust-atelier`) builds on or incorporates ideas and MIT/Apache-2.0 licensed open-source resources from the community. We gratefully acknowledge the following projects:
 
 - **ComfyUI** (`comfyanonymous/ComfyUI`, GPL-3.0) — Installed dynamically inside the ephemeral Google Colab runtime at boot time (not vendored in this repository).
 - **google-colab-cli** (Apache-2.0) — Official CLI & SSH proxy transport used as a Python dependency.

@@ -1,6 +1,6 @@
-# 🎨 AI Studio Colab (`ai-studio-colab`)
+# ✨ 星尘画室 · Stardust Atelier (`stardust-atelier`)
 
-> **零基础、零 WSL2、零 Docker、零付费域名与常驻 VPS 的个人云端多模型 AI 创作平台**  
+> **零基础、零 WSL2、零 Docker、零付费域名与常驻 VPS 的个人云端多模型绘画工坊**  
 > **ComfyUI 原生零第三方节点架构** × **统一语义 IR × 6 大模型专属编译器** × **全网中文搜 LoRA 云端直下** × **手机 AI 助理（ChatGPT Dot / Muse）一句话远控** × **防烧钱三重护栏与全链路隐私模式**
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](https://www.python.org/)
@@ -12,7 +12,7 @@
 
 ## 🌟 八大核心优势一览（为什么值得用它替代传统折腾方案？）
 
-| 核心维度 | 传统云端 ComfyUI 痛点 | `ai-studio-colab` 的解决方案 |
+| 核心维度 | 传统云端 ComfyUI 痛点 | `Stardust Atelier`（星尘画室）的解决方案 |
 | :--- | :--- | :--- |
 | **1. 零侵入极简底座** | 动辄要求 WSL2 + Docker + 买域名 + 租常驻 VPS | **纯 Python 跨平台控面**（原生 Windows 11 + Linux 同源），仅需 `uv + Python 3.12 + 系统 OpenSSH`，Windows 双击一键装完 |
 | **2. 零第三方节点地狱** | 装十几个自定义节点，升级一次全红报错 | **全部 6 大模型 + 二采 + 局绘 + 多图融合 + 视频合流 100% 采用 ComfyUI 原生节点**，锁定 commit，开机永不炸依赖 |
@@ -135,8 +135,8 @@ sequenceDiagram
 ### 第一步：一键安装（无需配置 WSL2 / Docker）
 
 ```bash
-git clone https://github.com/midroadreaper/ai-studio-colab.git
-cd ai-studio-colab
+git clone https://github.com/midroadreaper/stardust-atelier.git
+cd stardust-atelier
 ```
 
 - **Windows 11（最推荐 · 零红字）**：直接双击运行 **`scripts/install-windows.cmd`**！它会自动安装 `uv`、创建独立 `.venv`、装完所有依赖并自动跑通 66 项本地测试（完全绕开 Windows PowerShell 禁止 `Activate.ps1` 的红字错误）。
@@ -262,7 +262,7 @@ Google Drive 持久化需要你在自己的 Google Cloud 免费创建一个私�
 ## 🏗️ 项目目录结构
 
 ```text
-ai-studio-colab/
+stardust-atelier/
 ├── profiles/                  # 6 大模型独立 Profile（含精确 SHA-256 校验与显存自适应规则）
 ├── scripts/
 │   ├── install-windows.cmd    # Windows 小白双击一键安装与自检脚本

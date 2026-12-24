@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ai-studio"
 version = "0.1.0"
-description = "Personal cloud AI image & video creation platform (ComfyUI + Google Colab + Google Drive 5TB)"
+description = "Stardust Atelier — Zero-Docker, zero-VPS personal cloud ComfyUI workbench (Colab + Drive + Studio v4.6)"
 requires-python = ">=3.12"
 dependencies = [
     "aiohttp>=3.9,<4.0",
