@@ -15,15 +15,50 @@
 
 ## 生成示例
 
-Studio v4.6 内置 33 张预览图。以下 6 张由 Google Colab 生成，未经后期修图。
+Studio v4.6 内置 33 张 Google Colab 实机生成预览图，均未经后期修图。
+
+### 1. 基础设置与精致模式对照
 
 | 基础设置 | 加入画风设置并开启精致模式（Hires） |
 | :---: | :---: |
-| <img src="src/ai_studio/studio_web/previews/compare_before_plain.webp" width="320" alt="Before" /> | <img src="src/ai_studio/studio_web/previews/compare_after_master.webp" width="320" alt="After" /> |
+| <img src="src/ai_studio/studio_web/previews/compare_before_plain.webp" width="320" alt="基础设置直出" /> | <img src="src/ai_studio/studio_web/previews/compare_after_master.webp" width="320" alt="开启精致模式后" /> |
 
-| 画师标签组合 | 雨夜霓虹 | 雪中神社 | 丝绒质感立绘 |
+### 2. 多题材场景与光影
+
+| 星夜花海 | 夕阳电车 | 废墟大教堂 | 水下波光 |
 | :---: | :---: | :---: | :---: |
-| <img src="src/ai_studio/studio_web/previews/artist_mix_rella_mika.webp" width="200" /> | <img src="src/ai_studio/studio_web/previews/showcase_rainy_neon.webp" width="200" /> | <img src="src/ai_studio/studio_web/previews/showcase_snow_shrine.webp" width="200" /> | <img src="src/ai_studio/studio_web/previews/style_velvet_skin_glamour.webp" width="200" /> |
+| <img src="src/ai_studio/studio_web/previews/showcase_starry_keyvisual.webp" width="200" alt="星夜花海" /> | <img src="src/ai_studio/studio_web/previews/showcase_sunset_train.webp" width="200" alt="夕阳电车" /> | <img src="src/ai_studio/studio_web/previews/showcase_cathedral_ruins.webp" width="200" alt="废墟大教堂" /> | <img src="src/ai_studio/studio_web/previews/showcase_underwater_caustics.webp" width="200" alt="水下波光" /> |
+
+| 烟雨竹林 | 赛博雨夜天台 | 花房水彩下午茶 | 雪夜神社 |
+| :---: | :---: | :---: | :---: |
+| <img src="src/ai_studio/studio_web/previews/showcase_ink_bamboo.webp" width="200" alt="烟雨竹林" /> | <img src="src/ai_studio/studio_web/previews/showcase_cyber_rooftop.webp" width="200" alt="赛博雨夜天台" /> | <img src="src/ai_studio/studio_web/previews/showcase_watercolor_tea.webp" width="200" alt="花房水彩下午茶" /> | <img src="src/ai_studio/studio_web/previews/showcase_snow_shrine.webp" width="200" alt="雪夜神社" /> |
+
+### 3. 零 LoRA 画师标签组合（同一角色、不加载 LoRA）
+
+以下 4 张均未挂载任何 LoRA，仅通过切换提示词中的画师权重组合改变笔触与色彩倾向。
+
+| `ciloranko × wlop` | `rella × mika pikazo` | `fuzichoco × ogipote` | `loundraw × dino × sheya` |
+| :---: | :---: | :---: | :---: |
+| <img src="src/ai_studio/studio_web/previews/artist_mix_ciloranko_wlop.webp" width="200" alt="ciloranko wlop" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_rella_mika.webp" width="200" alt="rella mika" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_fuzichoco_ogipote.webp" width="200" alt="fuzichoco ogipote" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_loundraw_dino.webp" width="200" alt="loundraw dino" /> |
+
+### 4. 不同渲染风格与人像质感
+
+| 90 年代复古赛璐璐 | 哥特暗金油画 | 丝绒人像光影 | 雨夜霓虹街景 |
+| :---: | :---: | :---: | :---: |
+| <img src="src/ai_studio/studio_web/previews/style_retro_90s_cel.webp" width="200" alt="90年代复古赛璐璐" /> | <img src="src/ai_studio/studio_web/previews/style_moriimee_gothic_oil.webp" width="200" alt="哥特暗金油画" /> | <img src="src/ai_studio/studio_web/previews/style_velvet_skin_glamour.webp" width="200" alt="丝绒人像光影" /> | <img src="src/ai_studio/studio_web/previews/showcase_rainy_neon.webp" width="200" alt="雨夜霓虹街景" /> |
+
+<details>
+<summary>展开查看更多内置示例图（温泉雾气 / 晨光白衬衫 / 哥特月夜 / 复古丝绒等）</summary>
+
+| 雾气温泉 | 晨光白衬衫 | 暗红丝绒沙发 | 哥特月夜 |
+| :---: | :---: | :---: | :---: |
+| <img src="src/ai_studio/studio_web/previews/showcase_onsen_steam.webp" width="200" alt="雾气温泉" /> | <img src="src/ai_studio/studio_web/previews/showcase_morning_shirt.webp" width="200" alt="晨光白衬衫" /> | <img src="src/ai_studio/studio_web/previews/showcase_velvet_boudoir.webp" width="200" alt="暗红丝绒沙发" /> | <img src="src/ai_studio/studio_web/previews/showcase_gothic_moon.webp" width="200" alt="哥特月夜" /> |
+
+| 动漫主视觉 | 柔和水彩赛璐璐 | 霓虹星光 | `nixeu × guweiz`（零 LoRA） |
+| :---: | :---: | :---: | :---: |
+| <img src="src/ai_studio/studio_web/previews/style_anime_key_visual.webp" width="200" alt="动漫主视觉" /> | <img src="src/ai_studio/studio_web/previews/style_soft_watercolor_cel.webp" width="200" alt="柔和水彩赛璐璐" /> | <img src="src/ai_studio/studio_web/previews/style_cyber_starlight.webp" width="200" alt="霓虹星光" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_nixeu_guweiz.webp" width="200" alt="nixeu guweiz" /> |
+
+</details>
 
 ## 工作流与工作台
 
