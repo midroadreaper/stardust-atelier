@@ -27,36 +27,36 @@
 | :---: | :---: | :---: | :---: |
 | <img src="docs/examples/krea2_orbit.webp" width="200" alt="Krea 2 剧场版天文台" /> | <img src="docs/examples/krea2_turbo_photo.webp" width="200" alt="Krea 2 东京雨夜人像" /> | <img src="docs/examples/krea2_raw_kyoto_photo.webp" width="200" alt="Krea 2 京都逆光胶片" /> | <img src="docs/examples/krea2_raw_resample.webp" width="200" alt="Krea 2 Raw 像素二采" /> |
 
-### 2. MOSS-Image（原生中文长句 + 中英文写字 + 写实 / 水粉 / 3D 动画）
+### 2. MOSS-Image（原生中文长句 + 中英文写字 + 水粉 / 3D 动画 / 街景氛围）
 
-| 星尘书局中英文招牌（无 LoRA） | 天青旗袍东方美人（`beauty + nicegirls`） | 橘林水粉「山间茶事」（`gouache`） | 云海鲸鱼邮局（`animated` 3D 电影） |
+| 星尘书局中英文招牌（无 LoRA） | 云海鲸鱼邮局（`animated` 3D 电影） | 橘林水粉「山间茶事」（`gouache`） | 雨夜「深夜食堂」汉字招牌（10 步） |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/examples/moss_books.webp" width="200" alt="MOSS 星尘书局" /> | <img src="docs/examples/moss_jade.webp" width="200" alt="MOSS 天青旗袍美人" /> | <img src="docs/examples/moss_tea.webp" width="200" alt="MOSS 水粉山间茶事" /> | <img src="docs/examples/moss_whale.webp" width="200" alt="MOSS 3D 云海鲸鱼邮局" /> |
+| <img src="docs/examples/moss_books.webp" width="200" alt="MOSS 星尘书局" /> | <img src="docs/examples/moss_whale.webp" width="200" alt="MOSS 3D 云海鲸鱼邮局" /> | <img src="docs/examples/moss_tea.webp" width="200" alt="MOSS 水粉山间茶事" /> | <img src="docs/examples/moss_fast_neon_zh.webp" width="200" alt="MOSS 深夜食堂汉字招牌" /> |
 
 <details>
-<summary>展开查看 MOSS-Image 更多中文写字示例（木牌写字 / 雨夜「深夜食堂」）</summary>
+<summary>展开查看 MOSS-Image 更多中文写字示例（窗台手绘木牌）</summary>
 
-| 窗台手绘木牌（DeBand 25 步） | 雨夜「深夜食堂」霓虹招牌（10 步） |
-| :---: | :---: |
-| <img src="docs/examples/moss_deband_quality.webp" width="260" alt="MOSS 中文木牌" /> | <img src="docs/examples/moss_fast_neon_zh.webp" width="260" alt="MOSS 深夜食堂汉字招牌" /> |
+| 窗台手绘木牌（DeBand 25 步） |
+| :---: |
+| <img src="docs/examples/moss_deband_quality.webp" width="260" alt="MOSS 中文木牌" /> |
 
 </details>
 
-### 3. Qwen-Image-2.1（二次元转真人 / 下一幕续写 / 多视角 / 跨次元融合）
+### 3. Qwen-Image-2.1（下一幕续写 / 二次元转真人 / 多视角 / 跨次元融合）
 
-| 动漫转真人 Cosplay（`anything2real`） | 夕阳电车下一幕续写（`next_scene`） | 左侧 90° 视角旋转（`multi_angles`） | Krea 2 真人转动漫融合神社（`hf_anime`） |
+| 夕阳电车下一幕续写（`next_scene`） | 动漫转真人 Cosplay（`anything2real`） | 左侧 90° 视角旋转（`multi_angles`） | Krea 2 真人转动漫融合神社（`hf_anime`） |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/examples/qwen21_cosplay.webp" width="200" alt="Qwen-2.1 二次元转真人" /> | <img src="docs/examples/qwen21_dawn.webp" width="200" alt="Qwen-2.1 下一幕续写" /> | <img src="docs/examples/qwen21_reverse.webp" width="200" alt="Qwen-2.1 左侧90度多视角" /> | <img src="docs/examples/qwen21_fusion.webp" width="200" alt="Qwen-2.1 真人转动漫融合神社" /> |
+| <img src="docs/examples/qwen21_dawn.webp" width="200" alt="Qwen-2.1 下一幕续写" /> | <img src="docs/examples/qwen21_cosplay.webp" width="200" alt="Qwen-2.1 二次元转真人" /> | <img src="docs/examples/qwen21_reverse.webp" width="200" alt="Qwen-2.1 左侧90度多视角" /> | <img src="docs/examples/qwen21_fusion.webp" width="200" alt="Qwen-2.1 真人转动漫融合神社" /> |
 
 | 原图（Illustrious XL） | 4 步指令换夕阳车站（单图改图） | 8 步雨夜咖啡馆实景（文生图） | 双图破次元壁融合（角色 + 实景） |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/examples/stage4_original_illustrious.webp" width="200" alt="Illustrious 原图" /> | <img src="docs/examples/qwen21_edit_sunset_station.webp" width="200" alt="Qwen-2.1 4步改图" /> | <img src="docs/examples/qwen21_omni_8step.webp" width="200" alt="Qwen-2.1 咖啡馆实景" /> | <img src="docs/examples/qwen21_break_dimension.webp" width="200" alt="Qwen-2.1 破次元壁融合" /> |
 
-### 4. Anima（史诗厚涂 / PC-98 复古像素 / 卡牌立绘 / 潮酷街头）
+### 4. Anima（潮酷街头 / 史诗厚涂 / PC-98 复古像素 / 卡牌立绘）
 
-| 巨神遗骸史诗油画（`epic_oil`） | 90 年代 PC-98 街机厅（`pc98_gal`） | 占星师金框卡牌（`genshin_tcg`） | 绝区零鱼眼滑板（`zzz_style`） |
+| 绝区零鱼眼滑板（`zzz_style`） | 占星师金框卡牌（`genshin_tcg`） | 90 年代 PC-98 街机厅（`pc98_gal`） | 巨神遗骸史诗油画（`epic_oil`） |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/examples/anima_titan.webp" width="200" alt="Anima 巨神史诗油画" /> | <img src="docs/examples/anima_arcade.webp" width="200" alt="Anima PC-98 街机厅" /> | <img src="docs/examples/anima_tarot.webp" width="200" alt="Anima 占星师卡牌" /> | <img src="docs/examples/anima_skate.webp" width="200" alt="Anima 绝区零滑板" /> |
+| <img src="docs/examples/anima_skate.webp" width="200" alt="Anima 绝区零滑板" /> | <img src="docs/examples/anima_tarot.webp" width="200" alt="Anima 占星师卡牌" /> | <img src="docs/examples/anima_arcade.webp" width="200" alt="Anima PC-98 街机厅" /> | <img src="docs/examples/anima_titan.webp" width="200" alt="Anima 巨神史诗油画" /> |
 
 <details>
 <summary>展开查看 Anima 无 LoRA 基础示例（Aesthetic 30 步 / Turbo 10 步）</summary>
@@ -67,11 +67,11 @@
 
 </details>
 
-### 5. Illustrious XL（三视图设定 / 油画厚涂 / 极地骑士 / 复古胶片 / 零 LoRA 画师串）
+### 5. Illustrious XL（油画厚涂 / 极地骑士 / 三视图设定 / 复古胶片 / 零 LoRA 画师串）
 
-| 角色五视图设定图（`char_sheet`） | 朱红罂粟与白鹿（`niji_oil`） | 极地钛甲骑士（`coldarsenal`） | 90 年代午后电话亭（`90s_melancholy`） |
+| 朱红罂粟与白鹿（`niji_oil`） | 极地钛甲骑士（`coldarsenal`） | 角色五视图设定图（`char_sheet`） | 90 年代午后电话亭（`90s_melancholy`） |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/examples/il_sheet.webp" width="200" alt="Illustrious 角色三视图" /> | <img src="docs/examples/il_poppy.webp" width="200" alt="Illustrious 朱红罂粟白鹿" /> | <img src="docs/examples/il_frost.webp" width="200" alt="Illustrious 极地钛甲骑士" /> | <img src="docs/examples/il_phone.webp" width="200" alt="Illustrious 90年代电话亭" /> |
+| <img src="docs/examples/il_poppy.webp" width="200" alt="Illustrious 朱红罂粟白鹿" /> | <img src="docs/examples/il_frost.webp" width="200" alt="Illustrious 极地钛甲骑士" /> | <img src="docs/examples/il_sheet.webp" width="200" alt="Illustrious 角色三视图" /> | <img src="docs/examples/il_phone.webp" width="200" alt="Illustrious 90年代电话亭" /> |
 
 | 星夜花海 | 夕阳电车（供 Qwen 续写原图） | 废墟大教堂 | 水下波光 |
 | :---: | :---: | :---: | :---: |
