@@ -1,37 +1,33 @@
 # 🎨 AI Studio Colab (`ai-studio-colab`)
 
 > **零基础、零 WSL2、零 Docker、零付费域名与常驻 VPS 的个人云端多模型 AI 创作平台**  
-> ComfyUI 原生零第三方节点架构 × Google Colab 按需 GPU 算力 × Google Drive 持久化资产仓库 × **全网中文搜 LoRA 云端高速直下** × **手机 AI 助理（ChatGPT Dot / Muse）一句话远控** × **Studio v4.6 三步出大片工作台**
+> **ComfyUI 原生零第三方节点架构** × **统一语义 IR × 6 大模型专属编译器** × **全网中文搜 LoRA 云端直下** × **手机 AI 助理（ChatGPT Dot / Muse）一句话远控** × **防烧钱三重护栏与全链路隐私模式**
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![ComfyUI Native](https://img.shields.io/badge/ComfyUI-Native_Nodes_Only-7c6cff.svg)](https://github.com/comfyanonymous/ComfyUI)
+[![ComfyUI Native](https://img.shields.io/badge/ComfyUI-0_Third--Party_Nodes-7c6cff.svg)](https://github.com/comfyanonymous/ComfyUI)
 [![Tests](https://img.shields.io/badge/Unit_Tests-66%20Passed-brightgreen.svg)](tests/)
 
 ---
 
-## ✨ 为什么做这个项目？
+## 🌟 八大核心优势一览（为什么值得用它替代传统折腾方案？）
 
-很多想在云端用 ComfyUI 跑最新开源模型的玩家，往往会卡在四道高墙上：
-1. **环境太重**：动辄要求 WSL2 + Docker + 买域名配 Cloudflare + 租常驻 VPS，还要手动配几十个极易版本冲突的第三方 ComfyUI 节点。
-2. **模型和 LoRA 折腾死人**：每个模型动辄 15~35 GB，用本地代理下载再上传慢到怀疑人生；逛 Civitai / Hugging Face 想装个新 LoRA 还得手动下、手动找目录、手动配触发词和预览图，混放不同架构还会直接报错。
-3. **算力白烧**：忘关 Colab GPU 烧光 Compute Units，或者每次开机重新传权重、重复配置环境。
-4. **提示词难写 & 手机不方便用**：打开原生 ComfyUI 满屏连线和英文标签极其劝退；电脑一关机手机就没法随时画图。
-
-**`ai-studio-colab`** 用纯 Python 跨平台控制面（原生 Windows 11 & Linux 通用）把这些痛点一次性彻底解决：
-
-- **🪶 极简零侵入架构**：只需 `uv + Python 3.12 + 系统自带 OpenSSH`。不装 WSL2、不装 Docker、不买域名、不租常驻服务器；Windows 提供双击一键安装脚本，完全绕过 PowerShell 策略拦截。
-- **🧩 一体化 LoRA 云端直下生态（核心亮点）**：内置 **117 款免登录核验中文 LoRA 图鉴** + **Civitai & Hugging Face 全网实时中文搜 LoRA 商店** + **粘贴任意 `.safetensors` 直链云端高速直下**；不走本机流量、自动按架构隔离、自动校验并永久归档 Google Drive，还能**一键把你画出的满意成片设为该 LoRA 的真实封面**，跨会话开机自动恢复！
-- **🚀 8 线程机房直下 + 零配置试玩 / Google Drive 持久化双轨**：**无需配置 Google Cloud OAuth 也能 3 分钟先直接开卡试跑**（权重由 Colab 机房 8 线程直下 Hugging Face，~700 MB/s 不走本地代理流量）；接上 Google Drive 后更可自动 SHA-256 去重归档底模、LoRA、作品与个人封面，共享 VAE 零重复存储。
-- **🤖 手机 AI 助理一句话操控（ChatGPT Dot / Muse 等云电脑 Agent）**：电脑彻底关机、无需常驻 VPS！躺在床上在手机聊天框发一句“开台 T4 画二次元”，助理自动查余额、清孤儿、拉起 Colab GPU 并吐出 192 位强口令 HTTPS 直达链接；画完说一句“停机”即刻释放显卡并回报燃速归零 `0.00/hr`。
-- **📱 免账号 192 位强口令手机直连**：开启 `--mobile` 自动启动免注册临时 HTTPS 隧道，并前置全站 192 位会话强口令门禁（无口令返回 `401`、`HttpOnly; Secure` Cookie 自动洗掉 URL Token、停机隧道永久作废），与 iOS 代理工具（如 Shadowrocket）零 VPN 冲突；也支持 Tailscale 私有网模式（`--mobile-mode tailscale`）。
-- **🛡️ 防烧钱双保险 + 一键隐私模式**：本地预算门禁（日/月 CU 上限、余额底线、`[?]` 孤儿实例自动释放防 `HTTP 412`）+ Colab VM 独立 Watchdog（默认空闲 15 分钟 / 单次 2 小时自动归档释放 GPU）；开启隐私模式时**零上传 Drive + 下载自动剥离 PNG 提示词元数据 + 一键清空云端缓存**。
+| 核心维度 | 传统云端 ComfyUI 痛点 | `ai-studio-colab` 的解决方案 |
+| :--- | :--- | :--- |
+| **1. 零侵入极简底座** | 动辄要求 WSL2 + Docker + 买域名 + 租常驻 VPS | **纯 Python 跨平台控面**（原生 Windows 11 + Linux 同源），仅需 `uv + Python 3.12 + 系统 OpenSSH`，Windows 双击一键装完 |
+| **2. 零第三方节点地狱** | 装十几个自定义节点，升级一次全红报错 | **全部 6 大模型 + 二采 + 局绘 + 多图融合 + 视频合流 100% 采用 ComfyUI 原生节点**，锁定 commit，开机永不炸依赖 |
+| **3. 统一 IR × 6 模型编译** | 换模型就得重背语法、手删冲突词、一不小心洗掉配方 | **一份统一语义草稿自动编译适配 6 大架构**，正向优先自动剔除冲突负面词、穿着与尺度解耦、10 步撤销重做 |
+| **4. 零门槛出大片体验** | 打开满屏连线和英文标签，画出来全是平光站桩图 | **Studio v4.6 双模式工作台**：38K MIT 双语词库 + 406 服装解耦角色库 + 16 套真机范例 + 8 组零显存画师串 + 拖图偷词/0显存 WD14 反推 |
+| **5. 全网 LoRA 云端直下** | 本地挂代理下再传慢到吐，不同底模混放直接报错 | **117 款中文 LoRA 图鉴 + Civitai/HF 全网中文搜商店 + Colab 机房直下归档**，8 动态槽位、架构严格隔离、自设成片封面跨会话记忆 |
+| **6. 高阶工作流图形化** | 跨模型二采、局部重绘、10 图破次元壁接线极其繁琐 | 网页内置 **左右拖拽对比滑块（像素二采）**、**HTML5 蒙版画笔（局绘）**、**最多 10 图拖拽融合** 与 **1.4× 单图高清** |
+| **7. 手机直连 & AI 助理远控** | 电脑一关机手机就玩不了；Tailscale 易与 iOS 代理冲突 | **免账号 192 位强口令 HTTPS 直连**（与 iOS 小火箭零冲突）+ **ChatGPT Dot / Muse 云电脑一句话启停画室** |
+| **8. 防烧钱 & 隐私零残留** | 忘关 GPU 烧光算力；浏览器遗留实例报 412；云盘泄露隐私 | **三重停机保险 + 孤儿清理 + 3 分钟免 Drive 试玩** + **全链路隐私模式（零上传 + 无损剥离 PNG 元数据 + 清空云端缓存）** |
 
 ---
 
-## 🖼️ 实机效果对比（Studio v4.6 内置真机实拍）
+## 🖼️ 实机效果对比（Studio v4.6 内置 33 张真机实拍）
 
-以下 33 张内置示例图均由本平台在 Google Colab 实机直接渲染生成：
+以下预览图均由本平台在 Google Colab 实机直接渲染生成（无后期 PS）：
 
 | 普通基础直出（无画风外挂） | Studio v4.6（审美外挂 + 精致模式 Hires） |
 | :---: | :---: |
@@ -43,46 +39,42 @@
 
 ---
 
-## 🧩 杀手级特色一：全网中文搜 LoRA + 云端高速直下 & 跨会话永久记忆
+## 🔬 深度特性拆解（每一项都直击真实痛点）
 
-普通玩家玩 ComfyUI 最头疼的就是找 LoRA、下 LoRA、怕下错底模架构、以及下次换机全部丢光。Studio v4.6 直接在网页工作台里内置了一套完整的 **LoRA 云端商店与持久化流水线**：
+### 1. 🧱 ComfyUI 原生零第三方节点架构（告别「红色报错节点」）
+- 全部 6 大获批模型家族及高级组合工作流（含 `CLIPLoader` 多模态类型、`TextEncodeQwenImage21` 10 图 Autogrow、`SkipLayerGuidanceDiTSimple`、`SetLatentNoiseMask` 局部重绘、`MiniMaxH3ImageToVideo` 音画合流等）均基于 **ComfyUI `0.46.0` 原生节点**构建，**零外部自定义节点仓库依赖**。
+- 仅挂载本项目单文件同源扩展 `ai_studio_kit`（零额外端口、零跨域反代），并锁定 ComfyUI commit 与前端包版本；右上角随时可一键切换至原生 **ComfyUI 专业节点画布** 或 **App Mode**，新手与极客共用同一套工作流。
+- 前端采用**零构建链原生 ES Modules + CSS**（无需 Node.js / Webpack / Vite 编译），改完即生效。
 
-1. **117 款免登录核验中文 LoRA 图鉴**：覆盖全部 6 大模型（Illustrious 36 / Anima 19 / MiniMax H3 18 / Krea 2 17 / MOSS 15 / Qwen-2.1 12），全部采用安全的 `.safetensors` 格式（其中扩充的 80 款与主底模权重均内置 64 位 SHA-256 哈希校验，下载后亦自动计算 SHA-256），自带中文说明、推荐权重、触发词一键注入胶囊以及 18+ 预览图毛玻璃保护开关。
-2. **🔍 全网实时中文搜 LoRA 商店（Civitai + Hugging Face 双引擎）**：
-   - 在工作台直接输**中文关键词**（如「丝袜」「水彩」「旗袍」「厚涂」「写实」「运镜」），内置词库自动翻译并发起实时搜索：Civitai 按底模版本精准过滤，Hugging Face 按当前底模关键词辅助筛选，尽量避免装错架构！
-   - 返回官方实拍预览图、下载量、触发词与免登录直装标记；也支持填入个人免费 Civitai API Key（仅内存使用不落盘）解锁需登录的 Civitai 模型，底层下载器自动拦截 HTML 登录页防损坏文件。
-3. **☁️ 一键云端高速直下（零本机流量）+ 粘贴安全白名单直链无限扩充**：
-   - 点「一键云端安装」或粘贴 `https://huggingface.co` / `https://hf.co` / `https://civitai.com` 的 `.safetensors` 直链（出于安全防 SSRF，仅放行这 3 个可信域名），文件直接由 **Google Colab 机房高速拉取**进 `models/loras/<当前架构>/` 目录，无需经过你电脑本地下载再上传！
-   - 若已连接 Google Drive 且未开启隐私模式，安装完成后自动断点续传归档到 `AI-Studio/models/loras/<arch>/`，下次任何设备开机自动从云盘同步回机房，**一装永逸**。
-4. **8 动态 LoRA 槽位 + 自设真机实拍封面 + 跨会话记忆**：
-   - 支持最多 **8 个同架构 LoRA 动态串联叠加**（滑块支持 `-1.5 ~ +1.5` 双向调节，超 4 个或双主画风温和提醒不拦截）。
-   - 画出一张超级满意的成片？点画布下方 **「🖼️ 设为 LoRA 预览图」**，即可把这张真实成片绑定为对应 LoRA 的自定义封面，与卡片元数据（`user_lora_cards.json`）一起永久同步至 Google Drive `AI-Studio/prompt_packs/`！
+### 2. 🧠 一份统一语义草稿（IR）× 六大专属模型编译器
+不同模型提示词语法天差地别，手切模型极易翻车。`prompt_studio` 将创作意图抽象为统一中间表示（`PromptIR`），交由 6 套模型专属编译器实时转译（专家模式可展开「🔍 实时编译透视」查看最终发给底模的完整词串）：
+- **跨架构智能适配**：切到 **Illustrious XL** 自动启用 Clip Skip -2、剔除 Pony/Anima 专属的 `score_7` 并剥离画师 `@` 前缀；切到 **Anima** 自动保留 `@artist` 并将分级标签置顶；切到 **MOSS-Image / Krea 2 / Qwen-Image-2.1** 自动保留完整流利的中英文自然语言长句，绝不机械拆碎语义；切到 `CFG ≤ 1.05` 加速档自动跳过负面词并温和提示。
+- **跨模型字段保护**：切换底模时，不支持的参考图、区域画框或视频运镜字段会完整保留原稿并弹出提示，**绝不静默丢弃**。
+- **正向意图优先防冲突裁剪**：当正向明确要求夜景/暗调、景深虚化、黑白线稿、复古胶片或无审查内容时，编译器自动从负面词中剔除相互打架的 `dark / blurry / monochrome / nsfw` 等词，并在界面透明列出每条删词原因。
+- **尺度分级与 6 档穿着状态彻底解耦**：单独控制内容开放度（`safe / sensitive / nsfw / explicit`）与穿着状态（保持原穿搭 / 轻透微露 / 泳装比基尼 / 蕾丝内衣 / 半脱微撩 / 无衣），精准区分「无码/无修正（仅去马赛克）」与「无衣」，避免误判强行脱衣；支持 `{银发|蓝发|黑发}` 确定性动态抽卡语法。
 
----
-
-## 🎨 杀手级特色二：Studio v4.6 新手三步出大片 & 高级工作流全家桶
-
-无需懂 ComfyUI 节点连线（右上角仍保留「节点画布 ↗」随时切回专业原生画布）：
-
-- **双模式渐进界面**：默认 **「✨ 新手极简」**（① 画什么 → ② 什么感觉 → ③ 画幅与隐私），顶栏一键切换 **「⚙️ 专家全控」** 展开 Steps / CFG / Seed / 负面提示词 / 实时编译透视 / 像素二采与蒙版局绘。
-- **4 大零门槛起步入口**：
+### 3. 🎨 Studio v4.6 新手三步出大片工作台 & 零编词工具箱
+- **双模式渐进设计**：默认 **「✨ 新手极简」**（① 画什么 → ② 什么感觉 → ③ 画幅与隐私），顶栏一键切换 **「⚙️ 专家全控」** 展开 Steps / CFG / Seed / 负面提示词 / 实时编译透视 / 像素二采与蒙版画笔。
+- **38,199 条 MIT 合并双语词库 + 406 角色外貌/服装解耦库**：融合 `tagcomplete` 与 `prompt-workbench`（MIT），含 18,199 条中英双语、5,492 位画师及 4,109 条分类双语 18+ 词库；406 位动漫角色默认只注入外貌不强行覆写服装，**换角色不毁画风、换画风不删手写词**，内置 **10 步撤销 / 重做（`Ctrl+Z` / `Ctrl+Shift+Z`）**。
+- **四大零门槛起步神器**：
   - **✨ 抄大佬范例**：16 套真机实拍大片（私密纯欲 / 电影氛围 / 幻想古风）一键复刻；
   - **🍱 自由多选积木工坊**：6 维度任意多选、可跳过、支持追加/替换，内置直搜 38K 开源词库；
-  - **🧲 拖图偷提示词 + 纯 CPU 0 显存 WD14 v3 反推**：纯内存解析 A1111 / Civitai / ComfyUI / NovelAI 原图元数据；对无元数据压缩图可按需拉起纯 CPU ONNX `wd-swinv2-tagger-v3` 智能反推（0 MB GPU 显存占用、推完即卸、支持勾选追加不覆盖原稿）；
-  - **👤 406 动漫角色库**：角色外貌与服装默认解耦，换角色不破坏画风和场景，自带 10 步撤销/重做栈与 `{a|b|c}` 动态抽卡语法。
-- **零显存顶级画师串混搭**：内置 8 组经典画师权重串，不占显存免 LoRA 即可瞬间换大师笔触，编译器自动适配 Anima（保留 `@`）与 Illustrious（去 `@`）。
-- **原生零第三方节点高级工作流（A–F）**：
-  - **工作流 B（像素空间跨模型二采）**：原架构 VAE 解码至像素空间 → `Krea 2 Raw (denoise=0.30)` 重编码精修，画布自带 **「↔️ 原图 vs 二采左右拖拽对比滑块」**；
-  - **工作流 C（破次元壁多图融合）**：`Qwen-Image-2.1` 支持最多 **10 张参考图**拖拽排序，用中文写「保留图1二次元动漫角色画风，自然融入图2真实咖啡馆」即可出图；
-  - **工作流 D（HTML5 蒙版局部重绘）**：网页自带画笔涂抹蒙版，底层调用原生 `SetLatentNoiseMask`，未涂区 100% 像素级保真；
-  - **工作流 F（按需 1.4× 单图高清精修）**：成品一键设为底图做高清晰度细节精修。
+  - **🖌️ 零显存顶级画师串混搭 + 🎲 锁角色抽大片**：内置 8 组经典画师权重串（不占显存免 LoRA 秒换大师笔触）与 4 排中文「镜头 / 光影 / 互动 / 肌理」导演积木；
+  - **🧲 拖图偷提示词 + 纯 CPU 0 显存 WD14 v3 智能反推**：拖入任意图纯内存秒拆 A1111 / Civitai / ComfyUI / NovelAI 原图元数据；对无元数据压缩图可按需拉起纯 CPU ONNX **`SmilingWolf/wd-swinv2-tagger-v3`**（Colab 实测热态 **3.95s、0 MB GPU 显存占用、推完立即卸载**），支持勾选追加（例如只偷构图与光影、跳过原角色）绝不覆盖原稿。
 
----
+### 4. 🔁 全套高阶视觉工作流（A–F）网页图形化直出
+- **工作流 B（跨模型像素空间二采 + 左右对比滑块）**：针对不同模型 Latent 空间不兼容的问题，采用原架构 VAE 解码至像素空间 → `Krea 2 Raw` 重编码精修（实机统一素材对照实证 **`Krea 2 Raw 28 步 / denoise=0.30`** 为保脸保异色瞳同时大幅锐化发丝与光影的黄金档），画布内置 **「↔️ 原图 vs 二采左右拖拽对比滑块」** 直观验收。
+- **工作流 C（Qwen-Image-2.1 最多 10 图融合 / 改图 / 破次元壁）**：支持拖拽排序最多 10 张参考图及成品一键「📎 设为参考图」，直接用中文下指令（如「保留图1二维动漫线条与五官，自然坐在图2真实咖啡馆窗边并生成真实桌面接触阴影」），避免真人化或手办塑料感。
+- **工作流 D（HTML5 蒙版画笔局部重绘）**：网页自带可调笔刷大小与逐笔撤销的涂抹弹窗，底层直通原生 `ImageToMask → GrowMask → SetLatentNoiseMask`，未涂区 100% 像素级保真不动。
+- **工作流 F（按需 1.4× 单图高清精修 & 一键 Hires.fix 1.5×）**：内置单边 ≤1920px 自动钳位防止低显存卡 OOM，成品一键设为底图即可做高清晰度细节精修。
 
-## 🤖 杀手级特色三：用手机 AI 助理（ChatGPT Dot / Muse）一句话操控画室
+### 5. 🧩 全网中文搜 LoRA + 云端高速直下 & 跨会话永久记忆
+1. **117 款免登录核验中文 LoRA 图鉴**：覆盖全部 6 大模型（Illustrious 36 / Anima 19 / MiniMax H3 18 / Krea 2 17 / MOSS 15 / Qwen-2.1 12），全部采用安全的 `.safetensors` 格式（其中扩充的 80 款与主底模权重均内置 64 位 SHA-256 哈希校验，下载后亦自动计算 SHA-256），自带中文说明、推荐权重、触发词一键注入胶囊以及 18+ 预览图毛玻璃保护开关。
+2. **🔍 全网实时中文搜 LoRA 商店（Civitai + Hugging Face 双引擎）**：直接输中文关键词，内置词库自动翻译检索（Civitai 按底模版本精准过滤、HF 按当前底模关键词辅助筛选），返回官方预览图、下载量与触发词；支持可选内存级免费 Civitai API Key 解锁需登录模型，自动拦截 HTML 登录页防损坏文件。
+3. **☁️ 机房直下零本机流量 + 8 动态槽位 + 自设成片封面**：支持点选直装或粘贴 `https://huggingface.co` / `https://hf.co` / `https://civitai.com` 的 `.safetensors` 白名单直链（防 SSRF），文件由 Colab 机房直拉至 `models/loras/<arch>/`；支持最多 **8 个同架构 LoRA 动态串联**（`-1.5 ~ +1.5` 双向滑块）；点画布下方 **「🖼️ 设为 LoRA 预览图」** 可把满意成片绑定为专属真实封面，并在连接 Google Drive 时自动跨会话合并恢复（绝不覆盖丢失旧卡）。
 
-不想为了手机随时生图而让家用电脑 24 小时开机，也不想花钱租常驻 VPS 维护服务器？  
-本项目采用 **「控制面极简纯 Python + 算力按需在 Colab + 资产全落 Google Drive」** 的无状态设计，天然适配 **ChatGPT Dot、Muse** 等自带独立 Linux 云电脑的个人 AI 助理：
+### 6. 🤖 手机 AI 助理（ChatGPT Dot / Muse）一句话远控 & 免账号强口令手机直连
+电脑彻底关机、无需常驻 VPS！控制面纯 Python 跨平台、算力按需在 Colab、资产全落 Google Drive，天然适配 **ChatGPT Dot、Muse** 等自带 Linux 云电脑的手机 AI 助理：
 
 ```mermaid
 sequenceDiagram
@@ -105,26 +97,34 @@ sequenceDiagram
     Agent-->>User: 「已释放 GPU，燃速归零 0.00/hr，剩余 XX CU」
 ```
 
-- **全系原生 `--json` 机器可读契约**：`status` / `clean-orphans` / `start` / `stop` 全输出结构化 JSON，精准返回 `mobile_entry_url`、`burn_rate_zero_confirmed` 与 `cu_spent_measured`。
-- **职责边界清晰**：平时不强制经 LLM 改写或审查你的提示词；只有当你主动把中文脑洞交给助理时，助理才按 [docs/PROMPT_DIRECTOR_FOR_ASSISTANTS.md](docs/PROMPT_DIRECTOR_FOR_ASSISTANTS.md) 充当“提示词导演”吐出标准块供你一键粘贴。
-- **完整部署模板**：见 [ASSISTANT_README.md](ASSISTANT_README.md) 与 [docs/CLOUD_ASSISTANT_GUIDE.md](docs/CLOUD_ASSISTANT_GUIDE.md)。
+- **手机直连安全双路线**：默认 `--mobile` 启动免注册临时 HTTPS 隧道，并在服务端最前置挂载 **192 位会话强口令门禁**（无口令全站 `401`、`HttpOnly; Secure; SameSite=Lax` 签名 Cookie 自动 302 洗掉 URL 中 `token=`、单 IP 失败限速、停机隧道永久销毁），与 iOS 代理软件（如 Shadowrocket）零 VPN 槽位冲突；也可选 `--mobile-mode tailscale` 私有组网。
+- **全系原生 `--json` 机器可读契约**：`status` / `clean-orphans` / `start` / `stop` 全输出结构化 JSON；平时绝不经 LLM 强行改写或审查你的提示词，仅在用户主动需要时按 [docs/PROMPT_DIRECTOR_FOR_ASSISTANTS.md](docs/PROMPT_DIRECTOR_FOR_ASSISTANTS.md) 充当“提示词导演”。完整云电脑入驻指南见 [ASSISTANT_README.md](ASSISTANT_README.md) 与 [docs/CLOUD_ASSISTANT_GUIDE.md](docs/CLOUD_ASSISTANT_GUIDE.md)。
+
+### 7. ⚡ 高速云端数据流、防烧钱三重护栏与全链路零残留隐私模式
+- **8 线程机房直下 + Drive 32 MiB 断点续传去重**：底模权重直接在 Colab 机房并发拉取 Hugging Face（实测 4.18 GB 仅 ~32 秒，不走本地代理流量）；接上 Google Drive 后按 SHA-256 自动去重归档（如 Anima 与 Krea 2 共享 `qwen_image_vae`，0 秒复用免重传），后续开机跳过上传极速进入。
+- **短效令牌零信任隔离**：长期 Google Drive `refresh_token` 仅留本机 `secrets/`；Colab VM 内仅接收内存级 1 小时短效 `access_token` 且注入后立即从环境变量 `pop` 擦除；自动查找/创建个人自有 `AI-Studio/` 目录，绝不误写他人共享同名目录。
+- **防烧钱三重护栏**：
+  1. 本地日/月 CU 预算账本门禁 + 启动前自动检测并释放浏览器遗留 `[?]` 孤儿实例（根治 `HTTP 412`）；
+  2. 桌面保活模式 `ai-studio desktop` 支持 OpenSSH 断线自动重连、`Ctrl+C` 或网页按钮一键安全停机，且 `stop` / `status` 严格核查会话查询结果（网络异常绝不误报燃速归零、不重复扣记 CU）；
+  3. Colab VM 内置独立自毁 Watchdog（默认空闲 15 分钟 / 单次 2 小时，自动等待在途归档完成后调用 `google.colab.runtime.unassign()` 释放显卡）。
+- **全链路一键隐私模式（`--no-archive` / 网页开关）**：关闭自动归档时做到**全链路禁止写入 Drive**（作品、工作流、模型、LoRA、封面全部零上传）+ **纯 Python 无损剥离 PNG 提示词/工作流元数据块** + **一键清空云端输入/临时/输出缓存**，停机后云端零残留。
 
 ---
 
-## 🧠 支持的六大模型家族（全系 ComfyUI 原生零第三方节点）
+## 📊 六大模型家族与 Google Colab 实机性能/算力基准
 
-所有权重均在运行时按需从 Hugging Face / Civitai 云端直下，**本仓库不包含任何模型权重**，LoRA 按 `models/loras/<arch>/` 严格隔离。
+所有模型权重均在运行时由 Colab 按需云端直下，**本仓库不包含任何模型权重**，LoRA 按 `models/loras/<arch>/` 严格隔离。下表为真实 Colab 实机跑测数据：
 
-| 模型家族 | 定位与特点 | 推荐 Colab GPU | 实测耗时参考 |
-| :--- | :--- | :--- | :--- |
-| **Illustrious XL** (`WAI v17.0`) | 二次元角色与社区 LoRA 生态标杆，Clip Skip -2 + 多 LoRA + Hires | `T4`（最省钱 `1.07 CU/hr`） | 18 步热态 ~18s |
-| **Anima** | 2B 轻量高速二次元（Turbo 10 步 / Aesthetic 30 步），与 Krea 2 共享 VAE | `L4` / `A100` | L4 10 步热态 ~6s |
-| **MOSS-Image** (`DeBand INT8`) | Apache-2.0，原生听懂流利中文长句与精准中英文招牌写字 | `T4 High-RAM` / `L4` | T4 High-RAM 10 步 ~61s |
-| **Krea 2** (`Turbo / Raw INT8`) | 12B DiT 电影级写实摄影光影 & 跨模型像素空间二采精修主力 | `T4 High-RAM` / `L4` | T4 High-RAM Turbo 8 步 ~48s |
-| **Qwen-Image-2.1** (`Omni INT8`) | 社区版多图融合（最多 10 图）、指令改图与二次元破次元壁融合 | `T4 High-RAM` / `L4` | T4 High-RAM 8 步 ~60s |
-| **MiniMax H3 Video** *(实验/高阶卡)* | 33B 单流音视频同步生成 + 32kHz 立体声（T2V / I2V / FL2V / Ref2V） | `A100` / `G4` / `L4` | 需错峰高显存卡 |
+| 模型家族 | 核心定位与架构特点 | 推荐 GPU（含晚高峰省钱方案） | 实机出图耗时参考 | 实测单轮验收消耗 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Illustrious XL** (`WAI v17.0`) | 二次元角色与社区 LoRA 生态标杆，Clip Skip -2 + 多 LoRA + Hires | **`T4`**（最省钱 `1.07 CU/hr`） | 18 步热态 ~`18s`；28 步 ~`47s`；3 LoRA+Hires 1.4× ~`70s` | **`0.14 CU`**（含首次 6.46 GB 归档） |
+| **Anima** | 2B 轻量高速二次元（Turbo 10 步 / Aesthetic 30 步），与 Krea 2 共享 VAE | **`L4`**（`1.54 CU/hr`） | 10 步热态 **`6.0s`**；30 步 `28.6s` | **`0.05 CU`**（热库冷启 81s） |
+| **MOSS-Image** (`DeBand INT8`) | Apache-2.0，原生听懂流利中文长句与精准中英文招牌写字 | **`T4 High-RAM`**（`1.27 CU/hr`）/ `L4` | 10 步热态 ~`61s`；25 步精画 ~`141s` | **`0.48 CU`**（含首次 20.9 GB 归档） |
+| **Krea 2** (`Turbo / Raw INT8`) | 12B DiT 电影级写实摄影光影 & 跨模型像素空间二采精修主力 | **`T4 High-RAM`**（`1.27 CU/hr`）/ `L4` | Turbo 8 步热态 ~`48s`；Raw 28 步二采 ~`365s` | **`0.62 CU`**（6 张二采/局绘/高清全测） |
+| **Qwen-Image-2.1** (`Omni INT8`) | 社区版多图融合（最多 10 图）、指令改图与二次元破次元壁融合 | **`T4 High-RAM`**（`1.27 CU/hr`）/ `L4` | 8 步 T2I ~`60s`；4 步改图 ~`71s`；双图破次元壁 ~`189s` | **`0.35 CU`**（含首次 17.4 GB 归档） |
+| **MiniMax H3 Video** *(实验/高阶卡)* | 33B 单流音视频同步生成 + 32kHz 立体声（T2V / I2V / FL2V / Ref2V） | **`A100` / `G4`** / `L4` | 需白天错峰高显存卡（代码与单测已就绪） | 按需高阶卡 |
 
-> 详细选型依据、权重哈希与许可证审计见 [MODEL_SELECTION_REPORT.md](MODEL_SELECTION_REPORT.md)。
+> 详细模型选型依据、权重哈希与许可证审计见 [MODEL_SELECTION_REPORT.md](MODEL_SELECTION_REPORT.md)。
 
 ---
 
@@ -156,11 +156,11 @@ cd ai-studio-colab
 .venv/bin/ai-studio preview-studio
 ```
 
-浏览器自动打开 `http://127.0.0.1:8199/studio/`，你可以直接先免费体验 38K 词库、406 角色库、117 款中文 LoRA 图鉴和全网搜 LoRA 商店！
+浏览器自动打开 `http://127.0.0.1:8199/studio/`，你可以先零算力免费体验 38K 词库、406 角色库、117 款中文 LoRA 图鉴、全网搜 LoRA 商店、范例与实时编译器！
 
 ### 第三步：登录 Google Colab（只需做 1 次）
 
-在终端运行一次余额查询，它会自动弹出 Google 官方浏览器登录页完成 OAuth 授权（绝不接触密码）：
+在终端运行一次余额查询，自动弹出 Google 官方浏览器登录页完成 OAuth 授权（绝不接触密码）：
 
 ```bash
 # Windows
@@ -171,7 +171,7 @@ PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring .venv/bin/colab usage
 
 看到输出 `Current balance: xxx compute units` 即表示 Colab 授权成功！
 
-### 第四步（二选一）：3 分钟直接开画 vs 解锁 Google Drive 永久归档
+### 第四步（二选一）：3 分钟免配置开画 vs 解锁 Google Drive 永久归档
 
 #### 🟢 路径 A：3 分钟极速开画（先不配 Google Cloud 也能直接玩！）
 
@@ -184,7 +184,7 @@ PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring .venv/bin/colab usage
 .venv/bin/ai-studio desktop --profile illustrious-xl --gpu T4 --session ai-studio-illustrious --mobile
 ```
 
-- 系统检测到尚未配置 Drive OAuth 时，会**自动以「纯 Colab 零配置试玩模式」启动**：模型和你在商店点装的 LoRA 都会由 Colab 机房直下，画完直接从网页点下载保存，按 `Ctrl+C` 或点网页右上角「安全停机」立即释放 GPU 归零燃速！
+- 系统检测到尚未配置 Drive OAuth 时，会**自动以「纯 Colab 零配置试玩模式」启动**：底模和你在商店点装的 LoRA 都会由 Colab 机房高速直下，画完直接从网页点下载保存，按 `Ctrl+C` 或点网页右上角「安全停机」立即释放 GPU 归零燃速！
 
 #### 🔵 路径 B：5 步零失误配置 Google Drive 持久化（推荐，解锁永久归档 + LoRA/封面跨会话记忆）
 
@@ -254,7 +254,7 @@ Google Drive 持久化需要你在自己的 Google Cloud 免费创建一个私�
 <details>
 <summary><strong>4. 如何确保我下线后绝对不会继续扣 Compute Units？</strong></summary>
 
-有三重保障：① 在网页右上角点红色 **「安全停机」**；② 终端按 `Ctrl+C` 或运行 `ai-studio stop`（必须看到 `燃速已归零 (0.00/hr)`）；③ 即使断网忘关，Colab VM 内置独立 Watchdog 默认空闲 **15 分钟** 或满 **2 小时** 自动归档并调用 `google.colab.runtime.unassign()` 释放显卡。
+有三重保障：① 在网页右上角点红色 **「安全停机」**；② 终端按 `Ctrl+C` 或运行 `ai-studio stop`（必须看到 `燃速已归零 (0.00/hr)`；若遇网络异常查询失败会明确报错，绝不误报归零）；③ 即使断网忘关，Colab VM 内置独立 Watchdog 默认空闲 **15 分钟** 或满 **2 小时** 自动归档并调用 `google.colab.runtime.unassign()` 释放显卡。
 </details>
 
 ---
@@ -273,8 +273,8 @@ ai-studio-colab/
 │   ├── cli.py                 # 统一 CLI（start/stop/status/desktop/preview-studio/drive-auth）
 │   ├── controller.py          # Colab 调度、免 Drive 降级试跑、预算门禁、孤儿清理与手机安全隧道
 │   ├── drive_api.py           # 纯标准库 Google Drive v3 PKCE OAuth 与短效访问令牌租约
-│   ├── drive_sync.py          # 自动根目录解析、SHA-256 去重与断点续传归档
-│   ├── vm_boot_script.py      # Colab VM 引导器（8 线程直下 + 独立自毁 Watchdog）
+│   ├── drive_sync.py          # 自有根目录自动解析、SHA-256 去重与断点续传归档
+│   ├── vm_boot_script.py      # Colab VM 引导器（8 线程直下 + 跨会话恢复 + 独立自毁 Watchdog）
 │   ├── vm_kit_node.py         # ComfyUI 同源扩展（/studio/、强口令门禁、WD14 CPU 反推、LoRA 云端直装）
 │   ├── *_workflow.py          # 6 大模型原生零第三方节点 API 与 App Mode 工作流生成器
 │   ├── prompt_studio/         # 统一语义草稿 IR、6 模型编译器、117+ LoRA 图鉴与 Civitai/HF 实时搜索
