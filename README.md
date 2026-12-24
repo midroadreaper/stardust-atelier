@@ -15,15 +15,25 @@
 
 ## 生成示例
 
-Studio v4.6 内置 33 张 Google Colab 实机生成预览图，均未经后期修图。
+以下示例均由 Google Colab 实机生成，未经后期修图，已剥离图片元数据。
 
-### 1. 基础设置与精致模式对照
+### 1. 五个已实机验收模型代表作
+
+| Anima（Aesthetic 30 步） | Anima（Turbo 10 步） | MOSS-Image（中文长句 + 木牌写字） |
+| :---: | :---: | :---: |
+| <img src="docs/examples/anima_aesthetic.webp" width="260" alt="Anima Aesthetic 30步" /> | <img src="docs/examples/anima_turbo.webp" width="260" alt="Anima Turbo 10步" /> | <img src="docs/examples/moss_deband_quality.webp" width="260" alt="MOSS-Image 中文写字" /> |
+
+| Krea 2（Turbo 8 步写实摄影） | Krea 2（Raw 28 步像素空间二采） | Qwen-Image-2.1（Omni 8 步实景） |
+| :---: | :---: | :---: |
+| <img src="docs/examples/krea2_turbo_photo.webp" width="260" alt="Krea 2 写实摄影" /> | <img src="docs/examples/krea2_raw_resample.webp" width="260" alt="Krea 2 Raw 跨模型像素二采" /> | <img src="docs/examples/qwen21_omni_8step.webp" width="260" alt="Qwen-Image-2.1 8步实景" /> |
+
+### 2. Illustrious XL：基础设置与精致模式对照
 
 | 基础设置 | 加入画风设置并开启精致模式（Hires） |
 | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/compare_before_plain.webp" width="320" alt="基础设置直出" /> | <img src="src/ai_studio/studio_web/previews/compare_after_master.webp" width="320" alt="开启精致模式后" /> |
 
-### 2. 多题材场景与光影
+### 3. 多题材场景与光影（Illustrious XL）
 
 | 星夜花海 | 夕阳电车 | 废墟大教堂 | 水下波光 |
 | :---: | :---: | :---: | :---: |
@@ -33,7 +43,7 @@ Studio v4.6 内置 33 张 Google Colab 实机生成预览图，均未经后期�
 | :---: | :---: | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/showcase_ink_bamboo.webp" width="200" alt="烟雨竹林" /> | <img src="src/ai_studio/studio_web/previews/showcase_cyber_rooftop.webp" width="200" alt="赛博雨夜天台" /> | <img src="src/ai_studio/studio_web/previews/showcase_watercolor_tea.webp" width="200" alt="花房水彩下午茶" /> | <img src="src/ai_studio/studio_web/previews/showcase_snow_shrine.webp" width="200" alt="雪夜神社" /> |
 
-### 3. 零 LoRA 画师标签组合（同一角色、不加载 LoRA）
+### 4. 零 LoRA 画师标签组合（同一角色、不加载 LoRA）
 
 以下 4 张均未挂载任何 LoRA，仅通过切换提示词中的画师权重组合改变笔触与色彩倾向。
 
@@ -41,7 +51,7 @@ Studio v4.6 内置 33 张 Google Colab 实机生成预览图，均未经后期�
 | :---: | :---: | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/artist_mix_ciloranko_wlop.webp" width="200" alt="ciloranko wlop" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_rella_mika.webp" width="200" alt="rella mika" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_fuzichoco_ogipote.webp" width="200" alt="fuzichoco ogipote" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_loundraw_dino.webp" width="200" alt="loundraw dino" /> |
 
-### 4. 不同渲染风格与人像质感
+### 5. 不同渲染风格与人像质感
 
 | 90 年代复古赛璐璐 | 哥特暗金油画 | 丝绒人像光影 | 雨夜霓虹街景 |
 | :---: | :---: | :---: | :---: |
