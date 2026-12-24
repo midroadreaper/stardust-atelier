@@ -17,23 +17,31 @@
 
 以下示例均由 Google Colab 实机生成，未经后期修图，已剥离图片元数据。
 
-### 1. 五个已实机验收模型代表作
+### 1. Anima（轻量二次元）与 MOSS-Image（原生中文长句与写字）
 
-| Anima（Aesthetic 30 步） | Anima（Turbo 10 步） | MOSS-Image（中文长句 + 木牌写字） |
-| :---: | :---: | :---: |
-| <img src="docs/examples/anima_aesthetic.webp" width="260" alt="Anima Aesthetic 30步" /> | <img src="docs/examples/anima_turbo.webp" width="260" alt="Anima Turbo 10步" /> | <img src="docs/examples/moss_deband_quality.webp" width="260" alt="MOSS-Image 中文写字" /> |
+| Anima · Aesthetic 30 步 | Anima · Turbo 10 步 | MOSS-Image · 中文长句 + 木牌写字 | MOSS-Image · 10 步中文招牌 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/examples/anima_aesthetic.webp" width="200" alt="Anima Aesthetic 30步" /> | <img src="docs/examples/anima_turbo.webp" width="200" alt="Anima Turbo 10步" /> | <img src="docs/examples/moss_deband_quality.webp" width="200" alt="MOSS-Image 中文木牌" /> | <img src="docs/examples/moss_fast_neon_zh.webp" width="200" alt="MOSS-Image 深夜食堂汉字招牌" /> |
 
-| Krea 2（Turbo 8 步写实摄影） | Krea 2（Raw 28 步像素空间二采） | Qwen-Image-2.1（Omni 8 步实景） |
-| :---: | :---: | :---: |
-| <img src="docs/examples/krea2_turbo_photo.webp" width="260" alt="Krea 2 写实摄影" /> | <img src="docs/examples/krea2_raw_resample.webp" width="260" alt="Krea 2 Raw 跨模型像素二采" /> | <img src="docs/examples/qwen21_omni_8step.webp" width="260" alt="Qwen-Image-2.1 8步实景" /> |
+### 2. Krea 2（写实摄影）与 Qwen-Image-2.1（多图融合 / 破次元壁 / 指令改图）
 
-### 2. Illustrious XL：基础设置与精致模式对照
+| Krea 2 · Turbo 8 步雨夜人像 | Krea 2 · Raw 28 步京都逆光 | Qwen-2.1 · 8 步实景底图 | Qwen-2.1 · 双图破次元壁融合 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/examples/krea2_turbo_photo.webp" width="200" alt="Krea 2 写实摄影人像" /> | <img src="docs/examples/krea2_raw_kyoto_photo.webp" width="200" alt="Krea 2 京都逆光胶片" /> | <img src="docs/examples/qwen21_omni_8step.webp" width="200" alt="Qwen-Image-2.1 8步咖啡馆实景" /> | <img src="docs/examples/qwen21_break_dimension.webp" width="200" alt="Qwen-Image-2.1 双图破次元壁融合" /> |
+
+### 3. 组合工作流对照（同角色原图 → 改图 / 跨模型像素二采 / 1.4× 高清）
+
+| Illustrious XL 原图 | Qwen-2.1 · 4 步指令换景 | Krea 2 Raw · 像素空间二采 | Krea 2 · 1.4× 单图高清精修 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/examples/stage4_original_illustrious.webp" width="200" alt="Illustrious 原图" /> | <img src="docs/examples/qwen21_edit_sunset_station.webp" width="200" alt="Qwen-Image-2.1 4步指令改图" /> | <img src="docs/examples/krea2_raw_resample.webp" width="200" alt="Krea 2 Raw 跨模型像素二采" /> | <img src="docs/examples/krea2_upscale_1_4x.webp" width="200" alt="1.4x 单图高清精修" /> |
+
+### 4. Illustrious XL：基础设置与精致模式对照
 
 | 基础设置 | 加入画风设置并开启精致模式（Hires） |
 | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/compare_before_plain.webp" width="320" alt="基础设置直出" /> | <img src="src/ai_studio/studio_web/previews/compare_after_master.webp" width="320" alt="开启精致模式后" /> |
 
-### 3. 多题材场景与光影（Illustrious XL）
+### 5. 多题材场景与光影（Illustrious XL）
 
 | 星夜花海 | 夕阳电车 | 废墟大教堂 | 水下波光 |
 | :---: | :---: | :---: | :---: |
@@ -43,7 +51,7 @@
 | :---: | :---: | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/showcase_ink_bamboo.webp" width="200" alt="烟雨竹林" /> | <img src="src/ai_studio/studio_web/previews/showcase_cyber_rooftop.webp" width="200" alt="赛博雨夜天台" /> | <img src="src/ai_studio/studio_web/previews/showcase_watercolor_tea.webp" width="200" alt="花房水彩下午茶" /> | <img src="src/ai_studio/studio_web/previews/showcase_snow_shrine.webp" width="200" alt="雪夜神社" /> |
 
-### 4. 零 LoRA 画师标签组合（同一角色、不加载 LoRA）
+### 6. 零 LoRA 画师标签组合（同一角色、不加载 LoRA）
 
 以下 4 张均未挂载任何 LoRA，仅通过切换提示词中的画师权重组合改变笔触与色彩倾向。
 
@@ -51,7 +59,7 @@
 | :---: | :---: | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/artist_mix_ciloranko_wlop.webp" width="200" alt="ciloranko wlop" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_rella_mika.webp" width="200" alt="rella mika" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_fuzichoco_ogipote.webp" width="200" alt="fuzichoco ogipote" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_loundraw_dino.webp" width="200" alt="loundraw dino" /> |
 
-### 5. 不同渲染风格与人像质感
+### 7. 不同渲染风格与人像质感
 
 | 90 年代复古赛璐璐 | 哥特暗金油画 | 丝绒人像光影 | 雨夜霓虹街景 |
 | :---: | :---: | :---: | :---: |
