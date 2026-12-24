@@ -15,66 +15,88 @@
 
 ## 生成示例
 
-以下示例均由 Google Colab 实机生成，未经后期修图，已剥离图片元数据。
+以下示例均由 Google Colab 实机生成，未经后期修图，已剥离图片元数据。每个模型均包含原生能力及不同 LoRA 风格实拍。
 
-### 1. Anima（轻量二次元）与 MOSS-Image（原生中文长句与写字）
+### 1. Krea 2（写实人像摄影 + 油画 / 水彩 / 剧场版动画）
 
-| Anima · Aesthetic 30 步 | Anima · Turbo 10 步 | MOSS-Image · 中文长句 + 木牌写字 | MOSS-Image · 10 步中文招牌 |
+| 白西装百叶窗超模（`realism_pro`） | 镰仓海岸逆光人像（`nicegirls + ultrareal`） | 暗黑厚涂黑羽女王（`darkbrush`） | 西西里柠檬水彩（`watercolor`） |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/examples/anima_aesthetic.webp" width="200" alt="Anima Aesthetic 30步" /> | <img src="docs/examples/anima_turbo.webp" width="200" alt="Anima Turbo 10步" /> | <img src="docs/examples/moss_deband_quality.webp" width="200" alt="MOSS-Image 中文木牌" /> | <img src="docs/examples/moss_fast_neon_zh.webp" width="200" alt="MOSS-Image 深夜食堂汉字招牌" /> |
+| <img src="docs/examples/krea2_muse.webp" width="200" alt="Krea 2 白西装超模" /> | <img src="docs/examples/krea2_seaside_portrait.webp" width="200" alt="Krea 2 镰仓海岸人像" /> | <img src="docs/examples/krea2_raven.webp" width="200" alt="Krea 2 暗黑油画" /> | <img src="docs/examples/krea2_lemon.webp" width="200" alt="Krea 2 湿画法水彩" /> |
 
-### 2. Krea 2（写实摄影）与 Qwen-Image-2.1（多图融合 / 破次元壁 / 指令改图）
-
-| Krea 2 · Turbo 8 步雨夜人像 | Krea 2 · Raw 28 步京都逆光 | Qwen-2.1 · 8 步实景底图 | Qwen-2.1 · 双图破次元壁融合 |
+| 天文台彗星剧场版（`luminous_film`） | 东京雨夜人像（Turbo 8 步） | 京都逆光胶片（Raw 28 步 + Hires） | 跨模型像素空间二采（Raw 28 步） |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/examples/krea2_turbo_photo.webp" width="200" alt="Krea 2 写实摄影人像" /> | <img src="docs/examples/krea2_raw_kyoto_photo.webp" width="200" alt="Krea 2 京都逆光胶片" /> | <img src="docs/examples/qwen21_omni_8step.webp" width="200" alt="Qwen-Image-2.1 8步咖啡馆实景" /> | <img src="docs/examples/qwen21_break_dimension.webp" width="200" alt="Qwen-Image-2.1 双图破次元壁融合" /> |
+| <img src="docs/examples/krea2_orbit.webp" width="200" alt="Krea 2 剧场版天文台" /> | <img src="docs/examples/krea2_turbo_photo.webp" width="200" alt="Krea 2 东京雨夜人像" /> | <img src="docs/examples/krea2_raw_kyoto_photo.webp" width="200" alt="Krea 2 京都逆光胶片" /> | <img src="docs/examples/krea2_raw_resample.webp" width="200" alt="Krea 2 Raw 像素二采" /> |
 
-### 3. 组合工作流对照（同角色原图 → 改图 / 跨模型像素二采 / 1.4× 高清）
+### 2. MOSS-Image（原生中文长句 + 中英文写字 + 写实 / 水粉 / 3D 动画）
 
-| Illustrious XL 原图 | Qwen-2.1 · 4 步指令换景 | Krea 2 Raw · 像素空间二采 | Krea 2 · 1.4× 单图高清精修 |
+| 星尘书局中英文招牌（无 LoRA） | 天青旗袍东方美人（`beauty + nicegirls`） | 橘林水粉「山间茶事」（`gouache`） | 云海鲸鱼邮局（`animated` 3D 电影） |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/examples/stage4_original_illustrious.webp" width="200" alt="Illustrious 原图" /> | <img src="docs/examples/qwen21_edit_sunset_station.webp" width="200" alt="Qwen-Image-2.1 4步指令改图" /> | <img src="docs/examples/krea2_raw_resample.webp" width="200" alt="Krea 2 Raw 跨模型像素二采" /> | <img src="docs/examples/krea2_upscale_1_4x.webp" width="200" alt="1.4x 单图高清精修" /> |
+| <img src="docs/examples/moss_books.webp" width="200" alt="MOSS 星尘书局" /> | <img src="docs/examples/moss_jade.webp" width="200" alt="MOSS 天青旗袍美人" /> | <img src="docs/examples/moss_tea.webp" width="200" alt="MOSS 水粉山间茶事" /> | <img src="docs/examples/moss_whale.webp" width="200" alt="MOSS 3D 云海鲸鱼邮局" /> |
 
-### 4. Illustrious XL：基础设置与精致模式对照
+<details>
+<summary>展开查看 MOSS-Image 更多中文写字示例（木牌写字 / 雨夜「深夜食堂」）</summary>
 
-| 基础设置 | 加入画风设置并开启精致模式（Hires） |
+| 窗台手绘木牌（DeBand 25 步） | 雨夜「深夜食堂」霓虹招牌（10 步） |
 | :---: | :---: |
-| <img src="src/ai_studio/studio_web/previews/compare_before_plain.webp" width="320" alt="基础设置直出" /> | <img src="src/ai_studio/studio_web/previews/compare_after_master.webp" width="320" alt="开启精致模式后" /> |
+| <img src="docs/examples/moss_deband_quality.webp" width="260" alt="MOSS 中文木牌" /> | <img src="docs/examples/moss_fast_neon_zh.webp" width="260" alt="MOSS 深夜食堂汉字招牌" /> |
 
-### 5. 多题材场景与光影（Illustrious XL）
+</details>
 
-| 星夜花海 | 夕阳电车 | 废墟大教堂 | 水下波光 |
+### 3. Qwen-Image-2.1（二次元转真人 / 下一幕续写 / 多视角 / 跨次元融合）
+
+| 动漫转真人 Cosplay（`anything2real`） | 夕阳电车下一幕续写（`next_scene`） | 左侧 90° 视角旋转（`multi_angles`） | Krea 2 真人转动漫融合神社（`hf_anime`） |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/examples/qwen21_cosplay.webp" width="200" alt="Qwen-2.1 二次元转真人" /> | <img src="docs/examples/qwen21_dawn.webp" width="200" alt="Qwen-2.1 下一幕续写" /> | <img src="docs/examples/qwen21_reverse.webp" width="200" alt="Qwen-2.1 左侧90度多视角" /> | <img src="docs/examples/qwen21_fusion.webp" width="200" alt="Qwen-2.1 真人转动漫融合神社" /> |
+
+| 原图（Illustrious XL） | 4 步指令换夕阳车站（单图改图） | 8 步雨夜咖啡馆实景（文生图） | 双图破次元壁融合（角色 + 实景） |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/examples/stage4_original_illustrious.webp" width="200" alt="Illustrious 原图" /> | <img src="docs/examples/qwen21_edit_sunset_station.webp" width="200" alt="Qwen-2.1 4步改图" /> | <img src="docs/examples/qwen21_omni_8step.webp" width="200" alt="Qwen-2.1 咖啡馆实景" /> | <img src="docs/examples/qwen21_break_dimension.webp" width="200" alt="Qwen-2.1 破次元壁融合" /> |
+
+### 4. Anima（史诗厚涂 / PC-98 复古像素 / 卡牌立绘 / 潮酷街头）
+
+| 巨神遗骸史诗油画（`epic_oil`） | 90 年代 PC-98 街机厅（`pc98_gal`） | 占星师金框卡牌（`genshin_tcg`） | 绝区零鱼眼滑板（`zzz_style`） |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/examples/anima_titan.webp" width="200" alt="Anima 巨神史诗油画" /> | <img src="docs/examples/anima_arcade.webp" width="200" alt="Anima PC-98 街机厅" /> | <img src="docs/examples/anima_tarot.webp" width="200" alt="Anima 占星师卡牌" /> | <img src="docs/examples/anima_skate.webp" width="200" alt="Anima 绝区零滑板" /> |
+
+<details>
+<summary>展开查看 Anima 无 LoRA 基础示例（Aesthetic 30 步 / Turbo 10 步）</summary>
+
+| Anima · Aesthetic 30 步 | Anima · Turbo 10 步 |
+| :---: | :---: |
+| <img src="docs/examples/anima_aesthetic.webp" width="260" alt="Anima Aesthetic 30步" /> | <img src="docs/examples/anima_turbo.webp" width="260" alt="Anima Turbo 10步" /> |
+
+</details>
+
+### 5. Illustrious XL（三视图设定 / 油画厚涂 / 极地骑士 / 复古胶片 / 零 LoRA 画师串）
+
+| 角色五视图设定图（`char_sheet`） | 朱红罂粟与白鹿（`niji_oil`） | 极地钛甲骑士（`coldarsenal`） | 90 年代午后电话亭（`90s_melancholy`） |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/examples/il_sheet.webp" width="200" alt="Illustrious 角色三视图" /> | <img src="docs/examples/il_poppy.webp" width="200" alt="Illustrious 朱红罂粟白鹿" /> | <img src="docs/examples/il_frost.webp" width="200" alt="Illustrious 极地钛甲骑士" /> | <img src="docs/examples/il_phone.webp" width="200" alt="Illustrious 90年代电话亭" /> |
+
+| 星夜花海 | 夕阳电车（供 Qwen 续写原图） | 废墟大教堂 | 水下波光 |
 | :---: | :---: | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/showcase_starry_keyvisual.webp" width="200" alt="星夜花海" /> | <img src="src/ai_studio/studio_web/previews/showcase_sunset_train.webp" width="200" alt="夕阳电车" /> | <img src="src/ai_studio/studio_web/previews/showcase_cathedral_ruins.webp" width="200" alt="废墟大教堂" /> | <img src="src/ai_studio/studio_web/previews/showcase_underwater_caustics.webp" width="200" alt="水下波光" /> |
+
+#### 基础设置 vs 精致模式 & 零 LoRA 画师标签切换
+
+| 基础设置直出 | 画风 + 精致模式（Hires） | 零 LoRA：`ciloranko × wlop` | 零 LoRA：`rella × mika pikazo` |
+| :---: | :---: | :---: | :---: |
+| <img src="src/ai_studio/studio_web/previews/compare_before_plain.webp" width="200" alt="基础设置直出" /> | <img src="src/ai_studio/studio_web/previews/compare_after_master.webp" width="200" alt="开启精致模式后" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_ciloranko_wlop.webp" width="200" alt="ciloranko wlop" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_rella_mika.webp" width="200" alt="rella mika" /> |
+
+<details>
+<summary>展开查看更多 Illustrious XL 内置风格与场景示例（水墨 / 赛博 / 水彩 / 复古赛璐璐 / 哥特油画 / 1.4× 高清等）</summary>
 
 | 烟雨竹林 | 赛博雨夜天台 | 花房水彩下午茶 | 雪夜神社 |
 | :---: | :---: | :---: | :---: |
 | <img src="src/ai_studio/studio_web/previews/showcase_ink_bamboo.webp" width="200" alt="烟雨竹林" /> | <img src="src/ai_studio/studio_web/previews/showcase_cyber_rooftop.webp" width="200" alt="赛博雨夜天台" /> | <img src="src/ai_studio/studio_web/previews/showcase_watercolor_tea.webp" width="200" alt="花房水彩下午茶" /> | <img src="src/ai_studio/studio_web/previews/showcase_snow_shrine.webp" width="200" alt="雪夜神社" /> |
 
-### 6. 零 LoRA 画师标签组合（同一角色、不加载 LoRA）
-
-以下 4 张均未挂载任何 LoRA，仅通过切换提示词中的画师权重组合改变笔触与色彩倾向。
-
-| `ciloranko × wlop` | `rella × mika pikazo` | `fuzichoco × ogipote` | `loundraw × dino × sheya` |
+| 90 年代复古赛璐璐 | 哥特暗金油画 | 丝绒人像光影 | Krea 2 · 1.4× 单图高清精修 |
 | :---: | :---: | :---: | :---: |
-| <img src="src/ai_studio/studio_web/previews/artist_mix_ciloranko_wlop.webp" width="200" alt="ciloranko wlop" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_rella_mika.webp" width="200" alt="rella mika" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_fuzichoco_ogipote.webp" width="200" alt="fuzichoco ogipote" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_loundraw_dino.webp" width="200" alt="loundraw dino" /> |
+| <img src="src/ai_studio/studio_web/previews/style_retro_90s_cel.webp" width="200" alt="90年代复古赛璐璐" /> | <img src="src/ai_studio/studio_web/previews/style_moriimee_gothic_oil.webp" width="200" alt="哥特暗金油画" /> | <img src="src/ai_studio/studio_web/previews/style_velvet_skin_glamour.webp" width="200" alt="丝绒人像光影" /> | <img src="docs/examples/krea2_upscale_1_4x.webp" width="200" alt="1.4x 单图高清精修" /> |
 
-### 7. 不同渲染风格与人像质感
-
-| 90 年代复古赛璐璐 | 哥特暗金油画 | 丝绒人像光影 | 雨夜霓虹街景 |
+| 雾气温泉 | 晨光白衬衫 | 暗红丝绒沙发 | 雨夜霓虹街景 |
 | :---: | :---: | :---: | :---: |
-| <img src="src/ai_studio/studio_web/previews/style_retro_90s_cel.webp" width="200" alt="90年代复古赛璐璐" /> | <img src="src/ai_studio/studio_web/previews/style_moriimee_gothic_oil.webp" width="200" alt="哥特暗金油画" /> | <img src="src/ai_studio/studio_web/previews/style_velvet_skin_glamour.webp" width="200" alt="丝绒人像光影" /> | <img src="src/ai_studio/studio_web/previews/showcase_rainy_neon.webp" width="200" alt="雨夜霓虹街景" /> |
-
-<details>
-<summary>展开查看更多内置示例图（温泉雾气 / 晨光白衬衫 / 哥特月夜 / 复古丝绒等）</summary>
-
-| 雾气温泉 | 晨光白衬衫 | 暗红丝绒沙发 | 哥特月夜 |
-| :---: | :---: | :---: | :---: |
-| <img src="src/ai_studio/studio_web/previews/showcase_onsen_steam.webp" width="200" alt="雾气温泉" /> | <img src="src/ai_studio/studio_web/previews/showcase_morning_shirt.webp" width="200" alt="晨光白衬衫" /> | <img src="src/ai_studio/studio_web/previews/showcase_velvet_boudoir.webp" width="200" alt="暗红丝绒沙发" /> | <img src="src/ai_studio/studio_web/previews/showcase_gothic_moon.webp" width="200" alt="哥特月夜" /> |
-
-| 动漫主视觉 | 柔和水彩赛璐璐 | 霓虹星光 | `nixeu × guweiz`（零 LoRA） |
-| :---: | :---: | :---: | :---: |
-| <img src="src/ai_studio/studio_web/previews/style_anime_key_visual.webp" width="200" alt="动漫主视觉" /> | <img src="src/ai_studio/studio_web/previews/style_soft_watercolor_cel.webp" width="200" alt="柔和水彩赛璐璐" /> | <img src="src/ai_studio/studio_web/previews/style_cyber_starlight.webp" width="200" alt="霓虹星光" /> | <img src="src/ai_studio/studio_web/previews/artist_mix_nixeu_guweiz.webp" width="200" alt="nixeu guweiz" /> |
+| <img src="src/ai_studio/studio_web/previews/showcase_onsen_steam.webp" width="200" alt="雾气温泉" /> | <img src="src/ai_studio/studio_web/previews/showcase_morning_shirt.webp" width="200" alt="晨光白衬衫" /> | <img src="src/ai_studio/studio_web/previews/showcase_velvet_boudoir.webp" width="200" alt="暗红丝绒沙发" /> | <img src="src/ai_studio/studio_web/previews/showcase_rainy_neon.webp" width="200" alt="雨夜霓虹街景" /> |
 
 </details>
 
