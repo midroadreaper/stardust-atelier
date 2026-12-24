@@ -1,0 +1,32 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Secrets, OAuth tokens, and runtime state (NEVER commit)
+secrets/
+.env
+.env.*
+*.token
+*oauth*.json
+*credentials*.json
+*client_secret*.json
+logs/
+tmp/
+.ai-studio/
+
+# Local runtime state under data/ (keep bundled MIT bilingual tag index only)
+data/*
+!data/prompt_packs/
+data/prompt_packs/*
+!data/prompt_packs/merged_tags_v2.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

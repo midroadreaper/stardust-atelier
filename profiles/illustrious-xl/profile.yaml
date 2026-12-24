@@ -1,0 +1,148 @@
+# AI Studio — Illustrious XL Profile (Stage 3A + 8 Verified Illustrious LoRAs)
+# Primary Checkpoint: WAI-NSFW-illustrious-SDXL v17.0 (byte-identical SHA-256 verified against Civitai 827184 / 2883731)
+id: illustrious-xl
+family: illustrious-xl
+title: Illustrious XL (WAI-NSFW-illustrious-SDXL v17.0 + 8大精选 LoRA)
+accelerator: L4
+fallback_accelerators:
+  - T4
+  - A100
+comfyui:
+  repo: https://github.com/comfyanonymous/ComfyUI
+  commit: f40a4fb
+  frontend_package: comfyui-frontend-package==1.59.15
+  args:
+    - --preview-method
+    - auto
+    - --disable-auto-launch
+  env:
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    CUDA_MODULE_LOADING: LAZY
+lora_arch_dir: sdxl_illustrious
+models:
+  - id: wai-nsfw-illustrious-v17
+    role: checkpoint
+    filename: waiIllustriousSDXL_v170.safetensors
+    dest: checkpoints/waiIllustriousSDXL_v170.safetensors
+    drive_subdir: models/checkpoints
+    url: https://huggingface.co/LyliaEngine/waiIllustriousSDXL_v170/resolve/main/waiIllustriousSDXL_v170.safetensors
+    fallback_url: https://civitai.com/api/download/models/2883731?fileId=2763986
+    source: https://civitai.com/models/827184?modelVersionId=2883731
+    author: WAI0731
+    license: illustrious-open-rail-m-derivative
+    precision: fp16
+    size_bytes: 6938040682
+    sha256: f116b0c78ff441467b0cdc8f1936e1ed18ea31e9997c7b132b1b8db533f0bd04
+    core: true
+
+  - id: il-lora-stabilizer
+    role: lora
+    filename: illustriousXLv01_stabilizer_v1.198.safetensors
+    dest: loras/sdxl_illustrious/illustriousXLv01_stabilizer_v1.198.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://civitai.com/api/download/models/2055853?fileId=1952701
+    source: https://civitai.com/models/971952
+    author: Stabilizer_IL
+    license: civitai-community
+    precision: fp16
+    size_bytes: 45410000
+    sha256: c502b406ef9bf74c924637d50d606a13d9bfe2362c00e8b4ba00440ef64acf22
+    core: false
+
+  - id: il-lora-smooth-booster-v5
+    role: lora
+    filename: Smooth_Booster_v5.safetensors
+    dest: loras/sdxl_illustrious/Smooth_Booster_v5.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://huggingface.co/LyliaEngine/Smooth_Booster_v5/resolve/main/Smooth_Booster_v5.safetensors
+    source: https://civitai.com/models/1145743
+    author: SmoothDetailer
+    license: civitai-community
+    precision: fp16
+    size_bytes: 197132288
+    sha256: 5fee02aaa7a2b94b8a1a0b563b8a2dd9b3edac742b97e95c6eeb6dfeaeaf1118
+    core: false
+
+  - id: il-lora-add-micro-details-v6
+    role: lora
+    filename: AddMicroDetails_Illustrious_v6.safetensors
+    dest: loras/sdxl_illustrious/AddMicroDetails_Illustrious_v6.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://huggingface.co/unholydesiresstudio/AddMicroDetails_Illustrious_v6/resolve/main/AddMicroDetails_Illustrious_v6.safetensors
+    source: https://civitai.com/models/1377820
+    author: AddMicroDetails
+    license: civitai-community
+    precision: fp16
+    size_bytes: 228485000
+    sha256: ""
+    core: false
+
+  - id: il-lora-usnr-style
+    role: lora
+    filename: USNR_STYLE_ILL_V1_lokr3-000024.safetensors
+    dest: loras/sdxl_illustrious/USNR_STYLE_ILL_V1_lokr3-000024.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://huggingface.co/LyliaEngine/USNR_STYLE_ILL_V1/resolve/main/USNR_STYLE_ILL_V1_lokr3-000024.safetensors
+    source: https://civitai.com/models/176554
+    author: USNR
+    license: civitai-community
+    precision: fp16
+    size_bytes: 916140000
+    sha256: 374b9e35641cf591e0ad30fae49b1295c2edc5e8d4e9dcaf1f704c30502e473c
+    core: false
+
+  - id: il-lora-trex-studio-v2
+    role: lora
+    filename: ATRex_style-12V2Rev.safetensors
+    dest: loras/sdxl_illustrious/ATRex_style-12V2Rev.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://huggingface.co/Yevrey921/ATRex_style-12V2Re/resolve/main/ATRex_style-12V2Rev.safetensors
+    source: https://civitai.com/models/960593
+    author: YeiyeiArt
+    license: civitai-community
+    precision: fp16
+    size_bytes: 114500000
+    sha256: 62201e6301e672ac91f2100b4b438a3b20c99f485af7f801bdbbd55e68b61633
+    core: false
+
+  - id: il-lora-moriimee-gothic
+    role: lora
+    filename: MoriiMee_Gothic_Realistic.safetensors
+    dest: loras/sdxl_illustrious/MoriiMee_Gothic_Realistic.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://huggingface.co/LyliaEngine/MoriiMee_Gothic_Realistic/resolve/main/MoriiMee_Gothic_Realistic.safetensors
+    source: https://civitai.com/models/915918
+    author: MoriiMee
+    license: civitai-community
+    precision: fp16
+    size_bytes: 228485000
+    sha256: cd08b65d418757166dda7d840efd55cfe124929ca7f63b9760e9c8c82eefbe3d
+    core: false
+
+  - id: il-lora-detail-slider
+    role: lora
+    filename: StS-Illustrious-Detail-Slider-v1.0.safetensors
+    dest: loras/sdxl_illustrious/StS-Illustrious-Detail-Slider-v1.0.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://huggingface.co/LarryAIDraw/StS-Illustrious-Detail-Slider-v1_0/resolve/main/StS-Illustrious-Detail-Slider-v1_0.safetensors
+    source: https://civitai.com/models/1001945
+    author: ShedTheSkin
+    license: civitai-community
+    precision: fp16
+    size_bytes: 8808038
+    sha256: 2e7a68ec7e2eba5a07881e885e072213bbb1b03cbf881d852f0f85623ad99349
+    core: false
+
+  - id: il-lora-breast-size-slider
+    role: lora
+    filename: Breast_Size_Slider_Illustrious_V2.safetensors
+    dest: loras/sdxl_illustrious/Breast_Size_Slider_Illustrious_V2.safetensors
+    drive_subdir: models/loras/sdxl_illustrious
+    url: https://huggingface.co/Muapi/breast-size-slider-pony-illustrious/resolve/main/breast-size-slider-pony-illustrious.safetensors
+    source: https://civitai.com/models/481016
+    author: SliderCommunity
+    license: civitai-community
+    precision: fp16
+    size_bytes: 8808038
+    sha256: f780407226b004776af95ce8b220220762e79435468aaf6b22ab7936e5edfbda
+    core: false

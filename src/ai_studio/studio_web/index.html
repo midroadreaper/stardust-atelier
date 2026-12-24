@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AI Studio v4.6 — 三步出大片工作台</title>
+  <link rel="stylesheet" href="/ai_studio/assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-title">AI Studio</span>
+      <span class="brand-badge">Studio v4.6</span>
+      <div class="mode-switch" role="group" aria-label="界面复杂度切换">
+        <button id="modeBeginnerBtn" class="active" title="隐藏复杂技术参数，聚焦三步出大片">✨ 新手极简</button>
+        <button id="modeExpertBtn" title="展开采样步数、CFG、负面提示词、底层 LoRA 与二采蒙版">⚙️ 专家全控</button>
+      </div>
+      <span class="pill"><span class="dot" id="statusDot"></span><span id="gpuLabel">连接中...</span></span>
+    </div>
+    <div class="top-actions">
+      <button id="undoBtn" disabled title="撤销上一步配方修改 (Ctrl+Z)">↩ 撤销</button>
+      <button id="redoBtn" disabled title="重做 (Ctrl+Shift+Z)">↪ 重做</button>
+      <button id="openFavModalBtn" title="收藏或载入你调好的满意配方">⭐ 收藏夹</button>
+      <a class="btn expert-only" href="/" target="_blank" rel="noopener">节点画布 ↗</a>
+      <button class="danger" id="stopGpuBtn">安全停机</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: Guided 3-Step Creation Flow -->
+    <section class="flow-col" id="flowCol">
+
+      <!-- STEP 1: WHAT TO CREATE -->
+      <div class="step-card" id="step1Card">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">1</span> 画什么（选模型 · 一键起步 · 描述主体）</div>
+          <span class="sub" id="tagStatsPill">加载词库中...</span>
+        </div>
+
+        <div class="model-strip" id="modelRow"></div>
+        <div class="banner info" id="modelHintBanner" style="display:none;margin-bottom:10px;"></div>
+        <div class="banner danger" id="modelNotice" style="display:none;margin-bottom:10px;"></div>
+
+        <!-- 4 Zero-Barrier Starter Entrances -->
+        <div class="starter-grid">
+          <button class="starter-btn" id="openShowcaseModalBtn">
+            <strong>✨ 抄大佬范例</strong>
+            <span>16套带图大片一键套用</span>
+          </button>
+          <button class="starter-btn" id="openMenuModalBtn">
+            <strong>🍱 自由多选积木工坊</strong>
+            <span>6维度自由多选+直搜4K+18+词</span>
+          </button>
+          <button class="starter-btn" id="openStealModalBtn">
+            <strong>🧲 拖图偷提示词</strong>
+            <span>拆原图词 / WD14反推</span>
+          </button>
+          <button class="starter-btn" id="openCharModalBtn">
+            <strong>👤 406 角色库</strong>
+            <span>换角色不毁画风和尺度</span>
+          </button>
+        </div>
+
+        <!-- Qwen-Image-2.1 / Video Multi-Reference Card -->
+        <div class="step-card" id="qwenRefCard" style="display:none;margin-bottom:10px;border-color:rgba(56,189,248,0.48);background:rgba(56,189,248,0.05);">
+          <div class="step-head">
+            <div class="step-title" style="font-size:13.5px;">🖼️ 参考图 / 破次元壁素材（支持多图融合与改图）</div>
+            <div style="display:flex;gap:6px;">
+              <button class="ghost" id="uploadRefBtn">+ 上传参考图</button>
+              <button class="ghost" id="clearRefsBtn" style="color:#fda4af;">清空</button>
+            </div>
+          </div>
+          <input type="file" id="refFileInput" accept="image/png,image/jpeg,image/webp" multiple style="display:none;" />
+          <div class="dropzone" id="refDropzone">点击或拖入参考图（提示词中写 <strong>图1 / 图2</strong> 或 <strong>&lt;Picture 1&gt;</strong> 即可精准引用）</div>
+          <div class="ref-grid" id="refGrid"></div>
+          <div class="preset-row" id="qwenTplRow" style="margin-top:8px;">
+            <button class="cat-btn" id="tplBreakDimBtn">✨ 破次元壁模板（图1二次元角色 + 图2实拍背景）</button>
+            <button class="cat-btn" id="tplEditImgBtn">🪄 指令改图模板</button>
+            <button class="cat-btn" id="tplMultiFuseBtn">🎨 多图融合模板</button>
+          </div>
+        </div>
+
+        <!-- MiniMax H3 Video Card (Workflow E) -->
+        <div class="step-card" id="h3VideoCard" style="display:none;margin-bottom:10px;border-color:rgba(124,108,255,0.55);background:linear-gradient(135deg,rgba(124,108,255,0.10),rgba(56,189,248,0.06));">
+          <div class="step-head">
+            <div class="step-title" style="font-size:13.5px;">🎬 MiniMax H3 Video（音画同步 + 32kHz 立体声）</div>
+            <span class="pill" id="h3FramesBadge" style="border-color:rgba(124,108,255,0.5);color:#c4b5fd;">5.0秒 · 124帧 · 24fps</span>
+          </div>
+          <div class="preset-row" id="h3ModeRow" style="margin-bottom:8px;">
+            <button class="active-pill" data-h3mode="t2v">🎬 文生视频 (T2V)</button>
+            <button data-h3mode="i2v">🖼️ 图生视频 (I2V)</button>
+            <button data-h3mode="fl2v">🎞️ 首尾帧过渡 (FL2V)</button>
+            <button data-h3mode="r2v">✨ 多图融合 (Ref2V)</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <label class="field">
+              时长 (自动对齐 17k+5 帧)：<strong id="h3DurVal" style="color:var(--accent-2);">5.0s</strong>
+              <input type="range" id="h3DurRange" min="2.0" max="8.0" step="0.5" value="5.0" />
+            </label>
+            <div class="toggle-row">
+              <div><strong>🔊 32kHz 立体声音频</strong><span>环境音 / BGM / 对白同步</span></div>
+              <input type="checkbox" class="switch" id="h3AudioToggle" checked />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <label class="field">运镜指令<input type="text" id="h3CamInput" placeholder="如：缓慢推进镜头，浅景深电影感..." /></label>
+            <label class="field">立体声音效/对白<input type="text" id="h3AudioPromptInput" placeholder="如：窗外细雨声与温暖爵士钢琴..." /></label>
+          </div>
+          <div class="preset-row">
+            <button class="cat-btn" id="h3TplCafe">🌧️ 东京雨夜咖啡馆</button>
+            <button class="cat-btn" id="h3TplAnimeI2v">🌸 二次元角色动起来</button>
+            <button class="cat-btn" id="h3TplRef2v">🎥 多参考图大片</button>
+          </div>
+        </div>
+
+        <!-- Tag Capsules (Auto-shown for tag models; collapsible for NL models) -->
+        <div id="tagInputWrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+            <span class="sub"><strong>已选中文/双语标签胶囊</strong>（按来源着色，可点 × 移除或调权重）</span>
+            <div style="display:flex;gap:5px;">
+              <button class="ghost" id="pasteSplitBtn">📋 粘贴大佬词</button>
+              <button class="ghost" id="clearPosBtn" style="color:#fda4af;">清空胶囊</button>
+            </div>
+          </div>
+          <div class="ac-wrap">
+            <input type="text" id="quickAddPos" placeholder="输入中文或英文搜标签（如：白丝 / 百叶窗 / 猫耳 / 微笑）回车直接加胶囊..." autocomplete="off" />
+            <div class="ac-menu" id="acMenuPos"></div>
+          </div>
+          <div class="capsule-box" id="posCapsules"></div>
+        </div>
+
+        <label class="field">
+          <span id="posFreeLabel">自由补充描述（直接写中文大白话也行；写「无码/无修正」只去打码绝不强行脱衣）</span>
+          <textarea id="posFree" placeholder="写下你想画的画面、动作或氛围..."></textarea>
+        </label>
+        <div class="banner ok" id="rewriteBanner" style="display:none;"></div>
+        <div class="banner" id="clothingConflictBanner" style="display:none;"></div>
+      </div>
+
+      <!-- STEP 2: STYLE, MOOD, NSFW & VISUAL CHINESE LORA GUIDE -->
+      <div class="step-card" id="step2Card">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">2</span> 什么感觉（画风 · NSFW快捷 · 中文 LoRA 图鉴）</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="primary" id="randomMasterBtn" style="padding:5px 11px;font-size:12px;" title="锁定你的角色和穿搭/尺度，只随机一套绝不翻车的镜头+光影+画风">🎲 锁角色抽一套大片</button>
+          </div>
+        </div>
+
+        <div class="subtabs" id="step2Tabs">
+          <button class="cat-btn active" data-pane="paneStyles">🎨 画风与画师</button>
+          <button class="cat-btn" data-pane="paneNsfw">🔥 尺度 · 穿着 · NSFW快捷</button>
+          <button class="cat-btn" data-pane="paneLoras">🧩 LoRA 中文图鉴 <span id="activeLoraCountBadge" style="color:var(--accent-2);"></span></button>
+          <button class="cat-btn" data-pane="paneDirector" id="tabBtnDirector">🎬 镜头与光影积木</button>
+          <button class="cat-btn" data-pane="paneTagLib" id="tabBtnTagLib">📚 38K 双语词库</button>
+        </div>
+
+        <!-- Pane 1: Styles & Artist Mix -->
+        <div class="subtab-pane active" id="paneStyles">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;">
+            <span class="sub">🔒 <strong>安全换画风</strong>：点任何画风卡只换画风，<strong>绝不删除</strong>你的角色、穿着和手写词（随时可点顶栏「撤销」）。</span>
+            <label class="sub" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" id="styleSyncLoraCheck" checked /> 换画风时自动挂推荐 LoRA
+            </label>
+          </div>
+          <div class="visual-grid" id="styleGrid"></div>
+
+          <div id="artistMixSection" style="margin-top:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+              <strong style="font-size:13px;">🖌️ 零显存顶级画师串混搭（无需 LoRA 即可换大师笔触）</strong>
+              <button class="ghost" id="clearArtistMixBtn">清除画师串</button>
+            </div>
+            <div class="visual-grid" id="artistMixGrid"></div>
+          </div>
+        </div>
+
+        <!-- Pane 2: Decoupled Rating + Clothing State + NSFW Quick Packs -->
+        <div class="subtab-pane" id="paneNsfw">
+          <div style="margin-bottom:10px;">
+            <div class="sub" style="margin-bottom:6px;"><strong>① 尺度分级（控制内容开放度，不再与脱衣强绑定）</strong></div>
+            <div class="preset-row" id="ratingRow"></div>
+          </div>
+
+          <div id="clothingSection" style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+              <span class="sub"><strong>② 独立穿着状态（一键换装或无衣，互不误判）</strong></span>
+              <label class="sub" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="antiClothingCheck" /> 强制去衣防冲突锁
+              </label>
+            </div>
+            <div class="clothing-grid" id="clothingGrid"></div>
+          </div>
+
+          <div id="nsfwQuickContainer"></div>
+
+          <!-- Open-Source 4,109 Bilingual 18+ Tag Picker (MIT) -->
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+              <strong style="font-size:13px;color:#fda4af;">🔥 开源 4,109 条中英双语 18+ 词库直选（零阉割 · 点一下即加胶囊）</strong>
+              <span class="sub" id="nsfwLibCountHint">数据源自 MIT 开源双语词库</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;" id="nsfwLibCatRow">
+              <button class="cat-btn active" data-ncat="外形">外形与细节 (474)</button>
+              <button class="cat-btn" data-ncat="服装">服装与内衣 (669)</button>
+              <button class="cat-btn" data-ncat="动作">动作与姿态 (1,913)</button>
+              <button class="cat-btn" data-ncat="道具">道具与氛围 (1,044)</button>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input type="text" id="nsfwLibSearch" placeholder="输入中文或英文精准筛选 18+ 标签（如：黑丝 / 乳沟 / 撩 / 项圈 / 裸 / 湿）..." style="flex:1;" />
+              <button class="ghost" id="nsfwLibMoreBtn">加载更多</button>
+            </div>
+            <div class="chip-row" id="nsfwLibGrid" style="max-height:240px;overflow-y:auto;padding:2px 0;"></div>
+          </div>
+        </div>
+
+        <!-- Pane 3: Visual Chinese LoRA Guide & Live Online Store -->
+        <div class="subtab-pane" id="paneLoras">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="cat-btn active" id="loraTabLocalBtn">📚 精选中文图鉴 <span id="loraLocalCountHint"></span></button>
+              <button class="cat-btn" id="loraTabOnlineBtn">🔍 全网搜 LoRA 商店 (Civitai + HF)</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button class="ghost" id="toggleNsfwPreviewBtn" title="切换 18+ LoRA 预览图是否模糊保护">🙈 18+预览已模糊</button>
+              <button class="cat-btn" id="toggleCustomLoraFormBtn">+ 贴链接装</button>
+              <button class="ghost" id="clearLorasBtn" style="color:#fda4af;">清空槽位</button>
+            </div>
+          </div>
+
+          <div id="customLoraForm" class="step-card" style="display:none;padding:10px;margin-bottom:9px;border-color:rgba(56,189,248,0.45);">
+            <div class="sub" style="margin-bottom:6px;"><strong>粘贴任意 Hugging Face / Civitai 的 <code>.safetensors</code> 直链，云端高速直下并永久归档至 5TB Drive：</strong></div>
+            <div class="grid-2" style="margin-bottom:6px;">
+              <input type="text" id="customLoraUrl" placeholder="https://huggingface.co/.../my_lora.safetensors" />
+              <input type="text" id="customLoraZhName" placeholder="给它起个中文名（如：黑丝光影增强）" />
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <input type="text" id="customLoraTriggers" placeholder="触发词（可选，逗号隔开，如：black pantyhose）" style="flex:1;min-width:150px;" />
+              <input type="text" id="customLoraDesc" placeholder="一句话备注效果（可选）..." style="flex:1;min-width:150px;" />
+              <button class="primary" id="installCustomLoraBtn">☁️ 立即云端安装</button>
+            </div>
+          </div>
+
+          <div class="banner" id="loraConflictBanner" style="display:none;margin-bottom:8px;"></div>
+
+          <!-- Sub-view A: Curated 117+ Chinese LoRA Guide -->
+          <div id="loraLocalPane">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+              <input type="text" id="loraLocalSearch" placeholder="搜当前模型中文图鉴（如：丝袜 / 内衣 / 水彩 / 滑块 / 运镜 / 写实 / 漫画）..." style="flex:1;min-width:180px;" />
+            </div>
+            <div class="preset-row" id="loraFilterRow" style="margin-bottom:8px;">
+              <button class="cat-btn active" data-lfilter="all">全部</button>
+              <button class="cat-btn" data-lfilter="nsfw">🔥 成年向专精</button>
+              <button class="cat-btn" data-lfilter="style">🎨 画风核心</button>
+              <button class="cat-btn" data-lfilter="enhancer">✨ 画质与功能</button>
+              <button class="cat-btn" data-lfilter="slider">⚖️ 双向滑块</button>
+              <button class="cat-btn" data-lfilter="installed">✅ 已安装</button>
+            </div>
+            <div class="lora-gallery" id="loraGallery"></div>
+          </div>
+
+          <!-- Sub-view B: Live Online Civitai + HuggingFace LoRA Store -->
+          <div id="loraOnlinePane" style="display:none;">
+            <div class="step-card" style="padding:10px;margin-bottom:9px;border-color:rgba(124,108,255,0.45);">
+              <div class="sub" style="margin-bottom:7px;">
+                🌐 <strong>实时搜全网数十万 LoRA（自动锁定当前模型防装错）</strong>：直接输入<strong>中文或英文</strong>，内置词库自动翻译检索 Civitai &amp; Hugging Face，装完自动记住封面与触发词并永久存入 5TB 云盘！
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+                <input type="text" id="onlineLoraQuery" placeholder="输中文直接搜（如：丝袜 / 兔女郎 / 水彩 / 捆绑 / 绝区零 / 写实 / 运镜）..." style="flex:1;min-width:180px;" />
+                <select id="onlineLoraSource" style="width:auto;min-width:118px;">
+                  <option value="all">全网 (Civitai+HF)</option>
+                  <option value="civitai">仅 Civitai (带图)</option>
+                  <option value="huggingface">仅 HF (免登录)</option>
+                </select>
+                <select id="onlineLoraSort" style="width:auto;min-width:98px;">
+                  <option value="downloads">最多下载</option>
+                  <option value="likes">最高评分</option>
+                  <option value="newest">最新发布</option>
+                </select>
+                <label class="sub" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                  <input type="checkbox" id="onlineLoraNsfwOnly" /> 仅18+
+                </label>
+                <button class="primary" id="onlineLoraSearchBtn" style="padding:6px 12px;">🔍 搜全网</button>
+              </div>
+              <div class="chip-row" id="onlineLoraQuickRow" style="margin-bottom:6px;">
+                <button class="cat-btn" data-oq="">🔥 当前底模最热门</button>
+                <button class="cat-btn" data-oq="丝袜">丝袜</button>
+                <button class="cat-btn" data-oq="内衣">内衣蕾丝</button>
+                <button class="cat-btn" data-oq="兔女郎">兔女郎</button>
+                <button class="cat-btn" data-oq="旗袍">旗袍</button>
+                <button class="cat-btn" data-oq="姿势">🔞 成人姿势</button>
+                <button class="cat-btn" data-oq="捆绑">🔞 捆绑</button>
+                <button class="cat-btn" data-oq="厚涂">厚涂画风</button>
+                <button class="cat-btn" data-oq="水彩">水彩</button>
+                <button class="cat-btn" data-oq="写实">写实摄影</button>
+                <button class="cat-btn" data-oq="滑块">双向滑块</button>
+                <button class="cat-btn" data-oq="绝区零">绝区零</button>
+                <button class="cat-btn" data-oq="原神">原神</button>
+              </div>
+              <details style="margin-top:4px;">
+                <summary class="sub" style="cursor:pointer;color:#93c5fd;">🔑 可选：填入个人免费 Civitai API Key（解锁标有「需 Key」的 Civitai 模型，仅内存使用不落盘）</summary>
+                <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
+                  <input type="password" id="civitaiApiKeyInput" placeholder="粘贴 Civitai Account Settings 里生成的免费 API Key（可选，留空也可免费装所有 HF 与免登录 Civitai 卡）" style="flex:1;" autocomplete="off" />
+                </div>
+              </details>
+            </div>
+            <div class="sub" id="onlineLoraStatus" style="margin-bottom:8px;">点上方快捷词或输入任意中文点击「🔍 搜全网」即可浏览全网真实 LoRA。</div>
+            <div class="lora-gallery" id="onlineLoraGallery"></div>
+          </div>
+        </div>
+
+        <!-- Pane 4: Director Blocks -->
+        <div class="subtab-pane" id="paneDirector">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="sub">每排挑 1 个点亮，瞬间打破「居中站桩 + 平光塑料脸」：</span>
+            <button class="ghost" id="clearDirectorBtn">清空导演词</button>
+          </div>
+          <div id="directorContainer"></div>
+        </div>
+
+        <!-- Pane 5: 38K Bilingual Tag Search -->
+        <div class="subtab-pane" id="paneTagLib">
+          <div style="display:flex;gap:7px;margin-bottom:8px;flex-wrap:wrap;">
+            <input type="text" id="tagSearch" placeholder="搜 38,199 条中英文标签（如：丝袜 / 温泉 / 逆光 / 连衣裙）..." style="flex:1;min-width:180px;" />
+            <label class="sub" style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="showNsfwCheck" checked /> 含18+</label>
+            <label class="sub" style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="onlyNsfwCheck" /> 仅18+</label>
+            <label class="sub" style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="onlyZhCheck" checked /> 仅中文</label>
+          </div>
+          <div class="chip-row" id="tagCatRow" style="margin-bottom:8px;"></div>
+          <div class="chip-row" id="tagResultGrid" style="max-height:260px;overflow-y:auto;padding:4px 0;"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: ASPECT, QUALITY, PRIVACY & EXPERT DRAWER -->
+      <div class="step-card" id="step3Card">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">3</span> 画幅、精致度与隐私控制</div>
+          <div class="preset-row" id="presetRow"></div>
+        </div>
+
+        <div class="preset-row" id="aspectRow" style="margin-bottom:10px;"></div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="toggle-row" id="hiresToggleBox">
+            <div>
+              <strong>✨ 精致模式 (Hires 1.5×)</strong>
+              <span>二段精修发丝、眼睛与肤质（多约 20 秒）</span>
+            </div>
+            <input type="checkbox" class="switch" id="hiresToggle" checked />
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong>☁️ 自动归档至 5TB Drive</strong>
+              <span>关闭 = 纯隐私会话，停机云端零残留</span>
+            </div>
+            <input type="checkbox" class="switch" id="autoArchiveToggle" checked />
+          </div>
+        </div>
+
+        <div class="toggle-row" style="margin-bottom:10px;">
+          <div>
+            <strong>🛡️ 下载时剥离 PNG 提示词元数据</strong>
+            <span>外发分享前自动剔除 prompt/workflow 信息</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="danger" id="clearCloudBtn" style="padding:5px 9px;font-size:11.5px;">清空云端缓存</button>
+            <input type="checkbox" class="switch" id="stripMetaToggle" />
+          </div>
+        </div>
+
+        <!-- Expert Drawer (Auto-visible in Expert Mode) -->
+        <div class="expert-only" id="expertDrawer" style="border-top:1px solid var(--border);padding-top:12px;margin-top:10px;display:flex;flex-direction:column;gap:12px;">
+          <div class="grid-3">
+            <label class="field">宽度<input type="number" id="widthInput" step="32" min="320" max="2048" value="896" /></label>
+            <label class="field">高度<input type="number" id="heightInput" step="32" min="320" max="2048" value="1152" /></label>
+            <label class="field">生成张数<input type="number" id="batchInput" min="1" max="4" value="1" /></label>
+          </div>
+          <div class="grid-3">
+            <label class="field">随机种子 (-1随机)<input type="number" id="seedInput" value="-1" /></label>
+            <label class="field">步数 (Steps)<input type="number" id="stepsInput" min="4" max="60" value="28" /></label>
+            <label class="field">引导系数 (CFG)<input type="number" id="cfgInput" min="1" max="15" step="0.5" value="6.0" /></label>
+          </div>
+          <div class="grid-2" id="hiresOptsRow">
+            <label class="field">精致放大倍率：<strong id="hiresScaleVal" style="color:var(--accent-2);">1.50×</strong>
+              <input type="range" id="hiresScale" min="1.25" max="1.65" step="0.05" value="1.5" />
+            </label>
+            <label class="field">精致重绘幅度：<strong id="hiresDenoiseVal" style="color:var(--accent-2);">0.45</strong>
+              <input type="range" id="hiresDenoise" min="0.30" max="0.60" step="0.05" value="0.45" />
+            </label>
+          </div>
+
+          <!-- Negative Prompt Section -->
+          <div id="negSection">
+            <div class="banner info" id="negIgnoredBanner" style="display:none;margin-top:0;margin-bottom:7px;"></div>
+            <label class="field">负面提示词（专家自定义，留空自动应用模型推荐负面词并剔除冲突词）
+              <textarea id="negFree" placeholder="补充不想出现的画面元素..."></textarea>
+            </label>
+            <div class="capsule-box" id="negCapsules" style="margin-top:6px;"></div>
+            <div class="banner" id="pruneBanner" style="display:none;"></div>
+          </div>
+
+          <!-- Pixel Img2Img / Mask Inpaint / Upscale Card (Workflow B / D / F) -->
+          <div class="step-card" id="pixelImg2ImgCard" style="border-color:rgba(168,85,247,0.45);padding:12px;">
+            <div class="step-head">
+              <div class="step-title" style="font-size:13px;">🔁 工作流 B / D / F：像素二采 · 局部蒙版重绘 · 单图高清</div>
+              <div style="display:flex;gap:6px;">
+                <button class="ghost" id="uploadInitBtn">+ 选底图</button>
+                <button class="ghost" id="clearInitBtn" style="display:none;color:#fda4af;">清除底图</button>
+              </div>
+            </div>
+            <input type="file" id="initFileInput" accept="image/png,image/jpeg,image/webp" style="display:none;" />
+            <div class="dropzone" id="initEmptyHint">点击或拖入底图（也可点右侧成品下方「🔁 设为底图」直接二采 / 局部重绘）</div>
+            <div id="initActiveBox" style="display:none;margin-top:8px;">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <img id="initThumbImg" src="" alt="init" style="width:72px;height:72px;object-fit:cover;border-radius:9px;border:1px solid var(--border);cursor:zoom-in;" />
+                <div style="flex:1;min-width:180px;">
+                  <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
+                    <span class="sub" id="initMetaLabel">已加载底图</span>
+                    <span class="pill" id="maskStatusPill" style="display:none;border-color:rgba(244,63,94,0.55);color:#fda4af;">已挂蒙版</span>
+                  </div>
+                  <label class="field">重绘幅度 Denoise：<strong id="img2imgDenoiseVal" style="color:var(--accent-2);">0.32</strong>
+                    <input type="range" id="img2imgDenoiseRange" min="0.15" max="0.95" step="0.02" value="0.32" />
+                  </label>
+                  <div class="preset-row" style="margin-top:6px;">
+                    <button class="cat-btn" id="openMaskModalBtn">🖌️ 涂抹局部蒙版</button>
+                    <button class="ghost" id="clearMaskBtn" style="display:none;color:#fda4af;">清除蒙版</button>
+                    <button class="cat-btn" id="dnPresetBal">✨ 二采推荐 (0.30)</button>
+                    <button class="cat-btn" id="dnPresetUpscale">🔍 1.4× 单图高清</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Compiled Prompt Inspector -->
+          <details>
+            <summary class="sub" style="cursor:pointer;">🔍 实时编译透视：实际发给当前模型的最终提示词与警告</summary>
+            <div style="margin-top:7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="sub">最终正向 (Positive)</span>
+                <button class="ghost" id="copyCompiledBtn">复制最终正向词</button>
+              </div>
+              <pre class="code" id="compiledPosBox">-</pre>
+              <div class="sub" style="margin-top:6px;">最终负面 (Negative)</div>
+              <pre class="code" id="compiledNegBox">-</pre>
+              <div class="banner info" id="compileWarnBanner" style="display:none;"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Sticky Live Canvas & Post-Generation Actions -->
+    <aside class="stage-col" id="stageCol">
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-title">🖼️ 创作画布</div>
+          <span class="sub" id="genTimer">就绪 · Ctrl+Enter 生成</span>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button class="primary" id="generateBtn" style="flex:1;padding:11px 14px;font-size:14.5px;">🚀 开始生成 (Ctrl+Enter)</button>
+          <button class="danger" id="interruptBtn" style="display:none;">中断</button>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="sub" id="statusText" style="min-height:18px;margin-bottom:9px;">挑个范例或画风，直接点「开始生成」即可出大片。</div>
+
+        <div class="main-stage" id="mainStage">
+          <div style="text-align:center;padding:28px;color:var(--muted);font-size:13px;line-height:1.7;">
+            不知道从哪开始？<br/>
+            点左上角 <strong>✨ 抄大佬范例</strong> 或 <strong>🍱 6格中文点菜</strong>，<br/>
+            再去第 2 步逛逛 <strong>🧩 LoRA 中文图鉴</strong> 与 <strong>🔥 尺度/穿着快捷条</strong>！
+          </div>
+        </div>
+
+        <div id="activeMeta" style="margin-top:10px;display:none;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;font-size:12px;margin-bottom:8px;">
+            <span id="activeInfoLine"></span>
+            <span id="activeArchBadge"></span>
+          </div>
+          <div class="preset-row">
+            <a class="btn primary" id="activeDlBtn" href="#" download style="padding:6px 11px;">⬇ 下载作品</a>
+            <button id="activeRerollBtn" title="保持当前配方不变，换随机种子再来一张">🎲 再来一张</button>
+            <button id="activeZoomBtn">🔍 放大</button>
+            <button id="activeSeedBtn" class="expert-only">复用 Seed</button>
+            <button id="activeUseInitBtn" title="设为底图进行像素二采、涂抹局部重绘或 1.4× 单图高清">🔁 二采/局绘/高清</button>
+            <button id="activeUseRefBtn" title="加入参考图列表，用于破次元壁或图生视频">📎 设为参考图</button>
+            <button id="activeSetLoraPreviewBtn" title="把这张满意的成片设为某张 LoRA 图鉴的专属真实预览封面">🖼️ 设为LoRA预览图</button>
+            <button id="activeCompareBtn" style="display:none;">↔️ 对比原图</button>
+            <button id="activeArchBtn" style="display:none;">☁️ 手动归档</button>
+          </div>
+        </div>
+
+        <div class="filmstrip" id="filmstrip"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="preview" />
+    <div class="lightbox-bar">
+      <span class="sub" id="lightboxCaption"></span>
+      <a class="btn primary" id="lightboxDl" href="#" download>⬇ 下载</a>
+      <button id="lightboxClose">关闭 (Esc)</button>
+    </div>
+  </div>
+
+  <!-- Modal: Showcase Recipes (16 Master Examples + Before/After Comparison) -->
+  <div class="modal-mask" id="showcaseModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>✨ 抄大佬范例（16 套真机实拍大片，点一下直接复刻，随时可撤销）</h3>
+        <button class="ghost" data-close="showcaseModal">关闭 ✕</button>
+      </div>
+      <div id="compareBoxWrap" style="margin-bottom:12px;"></div>
+      <div class="preset-row" id="showcaseGroupRow" style="margin-bottom:10px;">
+        <button class="cat-btn active" data-sgroup="all">全部范例</button>
+        <button class="cat-btn" data-sgroup="intimate">🔥 私密纯欲</button>
+        <button class="cat-btn" data-sgroup="cinema">🎬 电影氛围</button>
+        <button class="cat-btn" data-sgroup="fantasy">🌌 幻想古风</button>
+      </div>
+      <div class="visual-grid" id="showcaseGrid"></div>
+    </div>
+  </div>
+
+  <!-- Modal: 406 Character Library -->
+  <div class="modal-mask" id="charModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>👤 406 位动漫角色库（换角色默认保留你的画风、光影与穿着/尺度）</h3>
+        <button class="ghost" data-close="charModal">关闭 ✕</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+        <input type="text" id="charSearch" placeholder="输入中文或英文角色名搜索（如：雷电将军 / 芙宁娜 / 初音 / 亚丝娜）..." style="flex:1;min-width:200px;" />
+        <label class="sub" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="charIncludeOutfitCheck" /> 同时换上该角色的默认服装
+        </label>
+      </div>
+      <div class="visual-grid" id="charGrid"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Free Multi-Select Builder (Upgraded 6-Slot Workshop) -->
+  <div class="modal-mask" id="menuModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🍱 自由多选积木工坊（每格任意多选 / 可跳过 / 支持直搜开源 38K & 4K+ 18+ 词库）</h3>
+        <button class="ghost" data-close="menuModal">关闭 ✕</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="sub" id="menuSelectedSummary">已选 0 项积木（任意格子不选即跳过，绝不强行覆盖）</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label class="sub" style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="menuAppendModeCheck" /> 仅追加到现有胶囊（不清空旧点菜）</label>
+          <button class="ghost" id="menuClearSelBtn" style="color:#fda4af;">清空已选</button>
+        </div>
+      </div>
+      <div id="menuBuilderBody"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="ghost" data-close="menuModal">取消</button>
+        <button class="primary" id="applyMenuBuilderBtn">✨ 一键装填已选积木</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Bind Current Output as Custom LoRA Preview -->
+  <div class="modal-mask" id="loraPreviewModal">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <h3>🖼️ 把当前成片设为 LoRA 真实预览图</h3>
+        <button class="ghost" data-close="loraPreviewModal">关闭 ✕</button>
+      </div>
+      <div class="sub" style="margin-bottom:10px;">选择要把这张实拍图绑定到哪张 LoRA 卡片上（非常适合为 NSFW / 自定义 LoRA 补齐你亲手验收过的真实封面）：</div>
+      <div id="loraPreviewTargetList" style="display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Image Steal Prompt & WD14 Tagger -->
+  <div class="modal-mask" id="imgStealModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🧲 拖图偷提示词（秒拆原图元数据 + 零显存 WD14 v3 反推）</h3>
+        <button class="ghost" data-close="imgStealModal">关闭 ✕</button>
+      </div>
+      <input type="file" id="stealFileInput" accept="image/png,image/jpeg,image/webp" style="display:none;" />
+      <div class="dropzone" id="stealDropzone">点击或拖入任何想参考的图片（纯内存处理，绝不上传云盘）</div>
+      <div id="stealResultArea" style="display:none;margin-top:12px;">
+        <div class="banner info" id="stealStatusBanner"></div>
+        <div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;">
+          <button class="primary" id="applyStealMetaBtn" style="display:none;">✨ 装填原图提示词</button>
+          <button id="runWd14Btn">🤖 启动 WD14 v3 智能反推 (0显存)</button>
+          <button class="primary" id="applyWd14SelectedBtn" style="display:none;">✅ 仅追加勾中标签（不覆盖原稿）</button>
+        </div>
+        <div id="wd14GenChips" class="chip-row" style="max-height:220px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Paste Multi-line Prompt -->
+  <div class="modal-mask" id="pasteModal">
+    <div class="modal-box" style="max-width:660px;">
+      <div class="modal-head">
+        <h3>📋 粘贴大佬 / AI 助理整段提示词（自动拆成双语胶囊）</h3>
+        <button class="ghost" data-close="pasteModal">关闭 ✕</button>
+      </div>
+      <textarea id="pasteModalTextarea" style="min-height:160px;" placeholder="Positive: masterpiece, best quality, 1girl, ...&#10;Negative: worst quality, bad anatomy, ..."></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap;gap:8px;">
+        <label class="sub"><input type="checkbox" id="pasteReplaceCheck" checked /> 清空当前胶囊再装填</label>
+        <button class="primary" id="pasteModalConfirmBtn">✨ 解析并装填</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Favorites -->
+  <div class="modal-mask" id="favModal">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-head">
+        <h3>⭐ 我的配方收藏夹</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="primary" id="saveFavBtn">+ 收藏当前配方</button>
+          <button class="ghost" data-close="favModal">关闭 ✕</button>
+        </div>
+      </div>
+      <div id="favList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Native Canvas Mask Painter (Workflow D) -->
+  <div class="modal-mask" id="maskModal">
+    <div class="modal-box" style="max-width:860px;">
+      <div class="modal-head">
+        <h3>🖌️ 局部重绘蒙版画笔（红色涂抹区 = 重绘修改，未涂区 = 完整保留原图）</h3>
+        <button class="ghost" data-close="maskModal">关闭 ✕</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+        <label class="sub" style="display:inline-flex;align-items:center;gap:6px;">
+          笔刷：<strong id="maskBrushVal">36</strong>px
+          <input type="range" id="maskBrushSize" min="8" max="120" step="2" value="36" style="width:130px;" />
+        </label>
+        <button class="ghost" id="maskUndoBtn">↩ 撤销一笔</button>
+        <button class="ghost" id="maskResetBtn" style="color:#fda4af;">清空重画</button>
+        <button class="primary" id="maskSaveBtn" style="margin-left:auto;">✅ 保存蒙版并应用</button>
+      </div>
+      <div style="text-align:center;">
+        <div class="mask-stage"><canvas id="maskCanvas"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" id="mobileDock">
+    <button id="mNavStep1">① 主体</button>
+    <button id="mNavStep2">② 画风/LoRA</button>
+    <button id="mNavStage">画布</button>
+    <button class="primary" id="mNavGen">🚀 生成</button>
+  </nav>
+
+  <script type="module" src="/ai_studio/assets/app.js"></script>
+</body>
+</html>

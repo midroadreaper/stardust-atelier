@@ -1,0 +1,80 @@
+# AI Studio — MOSS-Image Profile (Stage 3B · Apache-2.0 Native Natural Language 5B DiT)
+# Uses MATLOWAI DeBand INT8 checkpoints (25-step quality + 10-step fast DMD) + Qwen3.5-9B INT8 TE + FLUX.2 VAE.
+# Runs comfortably on Colab L4 (22.5 GB VRAM) at ~15.6 GB VRAM with zero third-party custom nodes.
+# Prompt Enhancer (TextGenerate) is intentionally OFF by default so the underlying uncensored DiT runs directly.
+id: moss-image
+family: moss-image
+title: MOSS-Image (DeBand INT8 精画 / 10步极速 · 原生中英文自然语言)
+accelerator: L4
+fallback_accelerators:
+  - A100
+comfyui:
+  repo: https://github.com/comfyanonymous/ComfyUI
+  commit: f40a4fb
+  frontend_package: comfyui-frontend-package==1.59.15
+  args:
+    - --preview-method
+    - auto
+    - --disable-auto-launch
+  env:
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    CUDA_MODULE_LOADING: LAZY
+    TORCH_CUDNN_V8_API: "1"
+    TORCH_ALLOW_TF32_CUBLAS_OVERRIDE: "1"
+lora_arch_dir: moss
+models:
+  - id: moss-sft-deband-int8
+    role: diffusion_model
+    filename: moss_image_sft_deband_int8_convrot.safetensors
+    dest: diffusion_models/moss_image_sft_deband_int8_convrot.safetensors
+    drive_subdir: models/diffusion_models
+    url: https://huggingface.co/MATLOWAI/MOSS-Image-SFT-DeBand-int8/resolve/main/moss_image_sft_deband_int8_convrot.safetensors
+    source: https://huggingface.co/MATLOWAI/MOSS-Image-SFT-DeBand-int8
+    author: MATLOWAI / OpenMOSS
+    license: apache-2.0
+    precision: int8_convrot
+    size_bytes: 5412000000
+    sha256: 25082f19aaa11a4ebb3309080b5dd8bce59f0557bfd542976a7d6287e4869634
+    core: true
+
+  - id: moss-sft-deband-fast-int8
+    role: diffusion_model
+    filename: moss_image_sft_deband_fast_dmd035_int8_convrot.safetensors
+    dest: diffusion_models/moss_image_sft_deband_fast_dmd035_int8_convrot.safetensors
+    drive_subdir: models/diffusion_models
+    url: https://huggingface.co/MATLOWAI/MOSS-Image-SFT-DeBand-int8/resolve/main/moss_image_sft_deband_fast_dmd035_int8_convrot.safetensors
+    source: https://huggingface.co/MATLOWAI/MOSS-Image-SFT-DeBand-int8
+    author: MATLOWAI / OpenMOSS
+    license: apache-2.0
+    precision: int8_convrot
+    size_bytes: 5412000000
+    sha256: ae5470cc8afb6a1b632d19ad28156c47ce9631fdceb69f3239ccceccd03a1e33
+    core: true
+
+  - id: moss-te-qwen35-9b-int8
+    role: text_encoder
+    filename: qwen3.5_9b_int8_convrot.safetensors
+    dest: text_encoders/qwen3.5_9b_int8_convrot.safetensors
+    drive_subdir: models/text_encoders
+    url: https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors
+    source: https://huggingface.co/Comfy-Org/MOSS-Image
+    author: OpenMOSS / Comfy-Org
+    license: apache-2.0
+    precision: int8_convrot
+    size_bytes: 9750000000
+    sha256: 32e3787472f708fa5f83624acbf5ef23f7fc89c439e05065ea57cfe5a97f025a
+    core: true
+
+  - id: moss-flux2-vae
+    role: vae
+    filename: flux2-vae.safetensors
+    dest: vae/flux2-vae.safetensors
+    drive_subdir: models/vae
+    url: https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae.safetensors
+    source: https://huggingface.co/Comfy-Org/MOSS-Image
+    author: Black Forest Labs / Comfy-Org
+    license: apache-2.0
+    precision: bf16
+    size_bytes: 340000000
+    sha256: 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3
+    core: true

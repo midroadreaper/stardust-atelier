@@ -1,0 +1,74 @@
+# AI Studio — Anima Profile (Stage 1B MVP)
+# Official unfiltered anime 2B model (CircleStone Labs x Comfy Org)
+id: anima
+family: anima
+title: Anima (官方无审查二次元 · Aesthetic v1.1 主力 / Turbo v1.2b 极速)
+accelerator: L4
+fallback_accelerators:
+  - T4
+  - A100
+comfyui:
+  repo: https://github.com/comfyanonymous/ComfyUI
+  commit: f40a4fb
+  frontend_package: comfyui-frontend-package==1.59.15
+  args:
+    - --preview-method
+    - auto
+    - --disable-auto-launch
+  env:
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    CUDA_MODULE_LOADING: LAZY
+lora_arch_dir: anima
+models:
+  - id: anima-aesthetic-v1.1
+    role: diffusion_model
+    filename: anima-aesthetic-v1.1.safetensors
+    dest: diffusion_models/anima-aesthetic-v1.1.safetensors
+    drive_subdir: models/diffusion_models
+    url: https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-aesthetic-v1.1.safetensors
+    source: https://huggingface.co/circlestone-labs/Anima
+    author: CircleStone Labs x Comfy Org
+    license: circlestone-labs-non-commercial-license
+    precision: bf16
+    size_bytes: 4182230656
+    sha256: 3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082
+    core: true
+  - id: anima-turbo-v1.2b
+    role: diffusion_model
+    filename: anima-turbo-v1.2b.safetensors
+    dest: diffusion_models/anima-turbo-v1.2b.safetensors
+    drive_subdir: models/diffusion_models
+    url: https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-turbo-v1.2b.safetensors
+    source: https://huggingface.co/circlestone-labs/Anima
+    author: CircleStone Labs x Comfy Org
+    license: circlestone-labs-non-commercial-license
+    precision: bf16-distilled
+    size_bytes: 4182230656
+    sha256: 15e47432107d9786008f9f0e0825b84db65f5b1a83f9cb6bdae08bd612abc25e
+    core: true
+  - id: qwen-3-06b-base
+    role: text_encoder
+    filename: qwen_3_06b_base.safetensors
+    dest: text_encoders/qwen_3_06b_base.safetensors
+    drive_subdir: models/text_encoders
+    url: https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors
+    source: https://huggingface.co/circlestone-labs/Anima
+    author: CircleStone Labs x Comfy Org
+    license: circlestone-labs-non-commercial-license
+    precision: bf16
+    size_bytes: 1192135096
+    sha256: cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba
+    core: true
+  - id: qwen-image-vae
+    role: vae
+    filename: qwen_image_vae.safetensors
+    dest: vae/qwen_image_vae.safetensors
+    drive_subdir: models/vae
+    url: https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors
+    source: https://huggingface.co/circlestone-labs/Anima
+    author: CircleStone Labs x Comfy Org
+    license: circlestone-labs-non-commercial-license
+    precision: bf16
+    size_bytes: 253806246
+    sha256: a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f
+    core: true

@@ -1,0 +1,82 @@
+# AI Studio — Krea 2 Profile (Stage 3C · Photorealistic 12B DiT + Qwen3-VL-4B + Shared Qwen Image VAE)
+# Uses official Comfy-Org INT8 ConvRot checkpoints (Turbo 8-step fast + Raw undistilled) so the same
+# weights run cleanly on Colab L4 (22.5 GB VRAM), A100, and T4 High-RAM (15.36 GB VRAM / 51 GB RAM).
+# Reuses `qwen_image_vae.safetensors` byte-for-byte with Anima (zero duplicate Drive storage).
+# Official template's `TextGenerateV2` refiner is intentionally omitted (it injects clothing/censorship rules).
+id: krea-2
+family: krea-2
+title: Krea 2 (写实摄影光影 · Turbo 8步极速 / Raw 未蒸馏精画)
+accelerator: L4
+fallback_accelerators:
+  - A100
+  - T4
+comfyui:
+  repo: https://github.com/comfyanonymous/ComfyUI
+  commit: f40a4fb
+  frontend_package: comfyui-frontend-package==1.59.15
+  args:
+    - --preview-method
+    - auto
+    - --disable-auto-launch
+  env:
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    CUDA_MODULE_LOADING: LAZY
+    TORCH_CUDNN_V8_API: "1"
+    TORCH_ALLOW_TF32_CUBLAS_OVERRIDE: "1"
+lora_arch_dir: krea2
+models:
+  - id: krea2-turbo-int8
+    role: diffusion_model
+    filename: krea2_turbo_int8_convrot.safetensors
+    dest: diffusion_models/krea2_turbo_int8_convrot.safetensors
+    drive_subdir: models/diffusion_models
+    url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_int8_convrot.safetensors
+    source: https://huggingface.co/Comfy-Org/Krea-2
+    author: Krea AI / Comfy-Org
+    license: krea-2-community-license
+    precision: int8_convrot
+    size_bytes: 13492686496
+    sha256: 8e4eeda70dd5037ab1ba2bef6b417f9f901e26093117cf397f741fc1fdaaf3f1
+    core: true
+
+  - id: krea2-raw-int8
+    role: diffusion_model
+    filename: krea2_raw_int8_convrot.safetensors
+    dest: diffusion_models/krea2_raw_int8_convrot.safetensors
+    drive_subdir: models/diffusion_models
+    url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_int8_convrot.safetensors
+    source: https://huggingface.co/Comfy-Org/Krea-2
+    author: Krea AI / Comfy-Org
+    license: krea-2-community-license
+    precision: int8_convrot
+    size_bytes: 13492686496
+    sha256: 5585a4a38c4bcfb6fde2d480a4aa6edf7f665721ebde56d30662c35a45f5fa5c
+    core: true
+
+  - id: krea2-te-qwen3vl-4b-int8
+    role: text_encoder
+    filename: qwen3vl_4b_int8_convrot.safetensors
+    dest: text_encoders/qwen3vl_4b_int8_convrot.safetensors
+    drive_subdir: models/text_encoders
+    url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors
+    source: https://huggingface.co/Comfy-Org/Krea-2
+    author: Krea AI / Comfy-Org
+    license: krea-2-community-license
+    precision: int8_convrot
+    size_bytes: 4858559240
+    sha256: 32de113cbf8282b02cbff0794b637b9d6676da09314a1db5a30bcea9bf4ee01c
+    core: true
+
+  - id: krea2-qwen-image-vae
+    role: vae
+    filename: qwen_image_vae.safetensors
+    dest: vae/qwen_image_vae.safetensors
+    drive_subdir: models/vae
+    url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors
+    source: https://huggingface.co/Comfy-Org/Krea-2
+    author: Qwen / Comfy-Org
+    license: apache-2.0
+    precision: bf16
+    size_bytes: 253806246
+    sha256: a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f
+    core: true
